@@ -1,49 +1,38 @@
 # illustra9527 的桌面
 
-我做的網頁和小工具都放在這裡：[打開桌面](https://illustra9527.github.io/)
+我的個人首頁，做成一台老電腦的桌面。2019 年到現在做的網頁和小工具，都收在左下角的「開始」裡。
 
-作品都在左下角的「開始」裡，依分類放好。點一個會打開視窗，看說明、用了什麼技術，再決定要不要打開網頁或去看原始碼。動一下滑鼠，山後面會有一隻貓探頭，可以摸。
+[打開桌面](https://illustra9527.github.io/)
 
-畫面下方是紀念日本猴子パンチ的小猿山，每天 11 點和 14 點（台灣時間）飼育員會來餵食。想直接看餵食，在網址後面加 `?feed`。
+![Nuxt](https://img.shields.io/badge/Nuxt%204-00DC82?logo=nuxt&logoColor=white) ![Vue](https://img.shields.io/badge/Vue%203-4FC08D?logo=vuedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Canvas](https://img.shields.io/badge/Canvas%202D-E34F26?logo=html5&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white)
 
-## 加一個作品
+[![像素風的桌面：藍天、草地、躲在山後面的貓，還有一座小猿山](public/og.png)](https://illustra9527.github.io/)
 
-1. 在 `app/data/works.ts` 的清單加一筆，開始選單會跟著出現。
-2. 圖示畫在 `app/data/icons.ts`，16×16，一個字是一格像素。也可以用現有的。
-3. 拍網頁畫面：`node tools/shots.mjs 作品編號`
+## 桌面上有什麼
 
-要在這個網站裡加新的一頁，在 `app/pages/` 新增檔案就好，檔名就是網址。
+- **小猿山**：紀念日本的小猴子パンチ。他會拖著娃娃走、趴在牠身上睡、玩橘球、扛樹枝。每天 11 點和 14 點（台灣時間），飼育員會來餵食。
+- **山後面的貓**：動一下滑鼠，牠會探頭出來，可以摸。紀念我養的貓。
+- **新資料夾1**：重新畫成像素風的迷因貓。
+- **新文字1.txt**：一些沒有意義的名言。
+- **塗鴉板和計算機**：在「開始」裡，真的可以用。
 
-## 在自己的電腦上跑
+## 作品
 
-需要 Node.js 22 和 pnpm。
-
-```
-pnpm install
-pnpm dev
-```
-
-## 資料夾
-
-| 位置 | 放什麼 |
+| 分類 | 作品 |
 |---|---|
-| `app/data/` | 作品清單和圖示 |
-| `app/assets/` | 桌布、貓、猴子、「新資料夾1」的圖，還有字型 |
-| `app/components/` | 視窗、開始選單、桌布、塗鴉板 |
-| `public/exercise/` | 2019 年起的舊練習，網址維持不變 |
-| `tools/` | 畫桌布、貓和猴子、取字型、拍作品畫面的程式 |
-| `docs/` | 改版前的企劃，和當時做的七種風格預覽 |
+| 工具 | [素描光影觀察台](https://illustra9527.github.io/sketch-light/)、[Claude 用量狀態列](https://github.com/illustra9527/claude-usage-statusline)、[點點卡回饋試算](https://illustra9527.github.io/skbank-ou-offer/)、[TDEE 計算](https://illustra9527.github.io/portfolio2021/#/tdee) |
+| 遊戲 | [猜數字](https://illustra9527.github.io/portfolio2021/#/game)、[猜數字（2019）](https://illustra9527.github.io/exercise/20191102_GuessNumberGame.html) |
+| 幫人做的網站 | [清新金屬](https://cingsin-metals.com/)、[嘉惠美食](https://illustra9527.github.io/food-page/) |
+| 指南與筆記 | [抹茶保存指南](https://illustra9527.github.io/matcha-guide/)、[前端筆記](https://illustra9527.github.io/notes_book/) |
+| 練習與仿刻 | [丹丹漢堡購物網站](https://illustra9527.github.io/ddBuger/)、[Fluent Design](https://illustra9527.github.io/FluentDesign/)、[微軟官網](https://illustra9527.github.io/Microsoft-official-website/)、[視差捲動](https://illustra9527.github.io/exercise/Scss_Prallax/Prallax.html)、[鯊魚介紹頁](https://illustra9527.github.io/Shark/) |
+| 歷年作品集 | [2021](https://illustra9527.github.io/portfolio2021/)、[2020](https://illustra9527.github.io/portfolio/) |
 
-桌布、貓、猴子和「新資料夾1」裡的圖都是程式畫的。改了 `tools/` 裡的 `wallpaper.mjs`、`cat.mjs`、`zoo.mjs` 或 `memes.mjs`，用 `node` 執行那個檔案就會重畫。猴子的動作寫在 `app/composables/useZoo.ts`。
+## 使用技術
 
-## 圖要放哪裡
-
-程式用到的圖和字型一律放 `app/assets/`，用 `import` 載入，不要放 `public/`。
-
-放在 `app/assets/` 的檔案，建置時檔名會加上內容指紋，圖一改網址就跟著變。`public/` 的網址固定，看過網站的人十分鐘內會拿到瀏覽器存的舊圖，配上新的程式就會錯亂。2026 年 12 月 25 日更新猿山時就發生過：猴子的動作對到舊圖的格子，パンチ變成飼育員，橘球變成高麗菜。
-
-`pnpm generate` 會先跑 `tools/check.mjs`，`public/` 裡有不該放的東西就會停下來，不會上線。測試更新時，要用看過舊版的瀏覽器再開一次新版，只用全新的瀏覽器看不出這種問題。
-
-## 使用的素材
-
-字型是[俐方體 11 號](https://github.com/ACh-K/Cubic-11)，採用 SIL Open Font License 1.1，授權全文在 `tools/font/OFL.txt`。
+| 用途 | 技術 |
+|---|---|
+| 網頁 | Nuxt 4、Vue 3、TypeScript |
+| 猿山和貓的動作 | Canvas 2D |
+| 桌布、猴子、貓和圖示 | 像素圖，全部用程式畫 |
+| 字型 | [俐方體 11 號](https://github.com/ACh-K/Cubic-11)（SIL Open Font License 1.1） |
+| 上線 | GitHub Actions、GitHub Pages |
