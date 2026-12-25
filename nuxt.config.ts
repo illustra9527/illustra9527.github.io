@@ -6,7 +6,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'zh-Hant-TW' },
       meta: [
         { name: 'theme-color', content: '#c6c6c6' },
-        { name: 'google-site-verification', content: 'BWbXmdO2MtLdyuCx_S22TNLIybkY--ne6cAEkiMTp-4' },
+        { name: 'google-site-verification', content: '2gHqVzu6nYqXz-0aq7N85vpPoCAjfUpip0pDMAMMfT4' },
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
