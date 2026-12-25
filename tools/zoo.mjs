@@ -106,6 +106,15 @@ frame('dolllie', () => {
   paw(6.4, G - 1.6)
   dollFace(27, 35.6)
 })
+frame('dolllean', () => { // 坐在水泥塊右邊，歪著頭看裡面的パンチ
+  limb([[25, 31], [29, 35], [29.4, G - 3]], 1.8, DOLL.fur); paw(29.4, G - 2, 1.5, 1.6)
+  ell(24, 34, 5.2, 6, DOLL.fur); shag(15, 26, 32, G)
+  limb([[24, 38], [18, 38.4], [13, G - 2.4]], 1.8, DOLL.fur, { edge: DOLL.fur[0] }); paw(11.4, G - 1.5, 2.2, 1.3)
+  ell(21, 25.4, 4.8, 4.8, DOLL.fur, { edge: DOLL.fur[0] }); shag(14, 19, 27, 38)
+  ell(18, 24, 1.4, 1.5, ['#ffffff', '#ffffff', '#ffffff']); set(17.6, 24, DARK); set(17.6, 25, DARK)
+  ell(17, 28, 2.8, 2.2, DOLL.face); set(16, 28.6, DOLL.face[0]); set(17, 28.6, DOLL.face[0]); set(18, 28, DOLL.face[0])
+  limb([[22, 31], [19, 34], [17.6, 36]], 1.7, DOLL.fur, { edge: DOLL.fur[0] }); paw(17.2, 37, 1.5, 1.6)
+})
 
 // 樹枝：幾片葉子還在上面
 const BARK = ['#4c3320', '#77543a', '#a37c55'], LEAF = ['#3c6f28', '#5f9c3a', '#93c95c']
@@ -116,6 +125,7 @@ const branch = (x0, y0, x1, y1, twigs = [[.5, 4], [.72, -4], [.84, 4]]) => {
   ell(...p(1.03), 1.9, 1.4, LEAF)
 }
 frame('branch', () => branch(7, G - 1.6, 35, G - 3, [[.4, 4], [.62, 5], [.84, 4]])) // 放在地上
+for (const d of [0, 1]) frame('branchdrag', () => branch(36, 35, 7, G - 2 - d * .8, [[.45, -4 - d * .6], [.66, -5 + d * .6], [.86, -4 - d * .6]])) // 被拖著走，葉子那頭刮著地
 
 // パンチ：毛色深、臉粉紅，頭大身體小
 const P = PUNCH
@@ -164,6 +174,9 @@ for (let i = 0; i < RUN; i++) frame('pbranch', () => upright(i, () => {}, (b, s)
   branch(34, 34.6 - b + s * .4, 7, 20.4 - b - s * .6)
   limb([[22.4, 29.8 - b], [25, 33 - b], [28.4, 31.4 - b]], 1.3, P.fur, { edge: P.fur[0] }); ell(28.8, 31.2 - b, 1.1, 1.1, P.face)
 }))
+for (let i = 0; i < RUN; i++) frame('pbdrag', () => upright(i, () => {}, (b) => { // 一隻手拉著樹枝，拖在身後。樹枝是另一格 branchdrag
+  limb([[22.2, 30 - b], [19.6, 32.6 - b * .5], [18, 35]], 1.3, P.fur, { edge: P.fur[0] }); ell(17.8, 35.2, 1.2, 1.2, P.face)
+}))
 const lap = () => { ell(20, 35.8, 4.4, 5, P.fur); ell(20, 36, 2.6, 3.7, P.belly) }
 const feet = (x = 20) => { for (const d of [-4, 4]) { ell(x + d, G - 1.8, 2, 1.4, P.fur, { edge: P.fur[0] }); foot(x + d * 1.3, G - 1.2) } }
 for (const look of ['open', 'shut']) frame('phug', () => { // 坐著抱娃娃，看著你
@@ -197,7 +210,6 @@ for (const look of ['open', 'shut']) frame('pnook', () => { // 坐在方洞口�
   paw(20.8, 39.4, 1.4, 1.7); paw(25.8, 39.4, 1.4, 1.7)
   limb([[18.6, 30], [21, 31.8], [23.6, 30.6]], 1.2, P.fur, { edge: P.fur[0] }); hand(24, 30.4, P)
 })
-for (const look of ['open', 'shut']) frame('pbox', () => { side(21, 27, look); ell(19.6, 31.6, 2.6, 2.2, P.fur); hand(25.4, 31.4, P) }) // 塞在水泥塊裡，只露出頭
 frame('pjump', () => {
   limb([[18, 35.4], [13, 38], [10, 37]], 1.3, P.far, { r2: 1 }); limb([[24, 33], [29, 31], [32, 28]], 1.2, P.far)
   ell(21, 33.6, 5.6, 3.3, P.fur, { rot: -.35 }); ell(22, 35, 3.2, 1.1, P.belly, { rot: -.35 })
@@ -231,15 +243,32 @@ for (const b of [0, 1]) frame('pcling', () => { // 抱住飼育員的腳，腳�
   limb([[20, 38], [24, 37.8], [27, G - 1.6]], 1.4, P.fur, { edge: P.fur[0] }); foot(27.6, G - 1.4)
 })
 
-// 空心水泥塊：小時候的パンチ塞得進去。後半先畫，人坐進去，再畫前半
+// 水泥塊：中間是空的，パンチ會躲進去，只露出頭
 const CEMENT = ['#77787a', '#9a9b9c', '#b9babb', '#d6d6d3']
-const cement = (x, y, v) => set(x, y, pick(CEMENT, v + .5 * (hash(x, y, 60) - .5), x, y, .4))
-frame('boxback', () => {
-  for (let y = 29; y < 34; y++) for (let x = 14 + (32 - y > 0 ? 1 : 0); x < 30 - (32 - y > 0 ? 1 : 0); x++) cement(x, y, .85)
-  for (let y = 30; y < 34; y++) for (let x = 17; x < 27; x++) set(x, y, y === 30 ? '#4b4a49' : '#2c2a29')
-  for (let y = 34; y < G; y++) for (let x = 14; x < 30; x++) cement(x, y, .4)
+const quad = (poly, paint) => {
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    let inside = false
+    poly.forEach(([ax, ay], i) => { const [bx, by] = poly.at(i - 1); if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside })
+    if (inside) set(x, y, paint(x, y))
+  }
+}
+const cement = v => (x, y) => pick(CEMENT, v + .5 * (hash(x, y, 60) - .5), x, y, .4)
+const boxFront = () => {
+  quad([[10.5, 30.5], [27.5, 30.5], [27.5, 40.5], [10.5, 40.5]], cement(.5))
+  quad([[27.5, 30.5], [33.5, 23.5], [33.5, 36.5], [27.5, 40.5]], cement(.16))
+}
+const box = () => {
+  quad([[10.5, 30.5], [27.5, 30.5], [33.5, 23.5], [16.5, 23.5]], cement(.95))
+  quad([[14.2, 29.5], [25.4, 29.5], [29.6, 24.6], [18.4, 24.6]], (x, y) => (y < 26 ? '#55534f' : '#2c2a29'))
+  boxFront()
+}
+frame('box', box)
+for (const [down, look] of [[0, 'open'], [0, 'shut'], [3, 'open'], [6, 'shut']]) frame('pbox', () => { // 探出頭、眨眼、縮到一半、整個躲進去
+  box()
+  side(22, 25 + down, look)
+  for (let y = 30; y < 31; y++) for (let x = 11; x < 28; x++) set(x, y, cement(.95)(x, y))
+  boxFront()
 })
-frame('boxfront', () => { for (let y = 33; y < G; y++) for (let x = 14; x < 30; x++) cement(x, y, y < 35 ? .9 : .42 - (x - 22) * .012) })
 
 // 飼育員：黑色連帽外套、水藍色褲子、黑雨鞋、抱著水藍色的盆子
 const man = (i, n, toss) => {
