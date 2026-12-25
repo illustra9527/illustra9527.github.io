@@ -2,7 +2,7 @@
 export const COLORS: Record<string, string> = {
   k: '#1b1b1b', w: '#ffffff', g: '#c3c3c3', d: '#7d7d7d', D: '#4a4a4a', y: '#ffd94a', Y: '#fff6c0',
   r: '#c92a1e', o: '#f28a1c', n: '#0a1a80', b: '#2f6fd0', c: '#9cc8f8', G: '#3f8a2e', L: '#9ccf55',
-  B: '#6b3f22', s: '#b98a5e', p: '#f3a7a0', m: '#e3a02c',
+  B: '#6b3f22', s: '#b98a5e', p: '#f3a7a0', m: '#e3a02c', e: '#a3aa5c',
 }
 
 export const ICONS: Record<string, string> = {
@@ -23,5 +23,7 @@ export const ICONS: Record<string, string> = {
   frame: '................|kkkkkkkkkkkkkkkk|kmmmmmmmmmmmmmmk|kmkkkkkkkkkkkkmk|kmkccccccccckkmk|kmkcyycccccckkmk|kmkcyyccccccGkmk|kmkccccGccccGkmk|kmkcccGGGccGGkmk|kmkccGGGGGGGGkmk|kmkcGGGGLLGGGkmk|kmkGGGLLLLLGGkmk|kmkkkkkkkkkkkkmk|kmmmmmmmmmmmmmmk|kkkkkkkkkkkkkkkk|................',
   folder: '................|................|.kkkkkk.........|kyyyyyyk........|kyyyyyyykkkkkkk.|kYYYYYYYYYYYYYYk|kYyyyyyyyyyyyymk|kYyyyyyyyyyyyymk|kYyyyyyyyyyyyymk|kYyyyyyyyyyyyymk|kYyyyyyyyyyyyymk|kYyyyyyyyyyyyymk|kmmmmmmmmmmmmmmk|kkkkkkkkkkkkkkkk|................|................',
   paint: '............kk..|...........kook.|..........koook.|.........koooyk.|........koooyk..|.......koooyk...|......koooyk....|.....koooyk.....|....kssoyk......|....ksssk.......|...kkssk........|...kkkk.........|...kk...........|rrrrrr..........|..rrrrrrrrr.....|......rrrrrrrr..',
-  cat: '.kk..........kk.|kook........kook|kopok......kopok|koppokkkkkkoppok|koooooosmooooook|koooooossooooook|kokkkkooookkkkok|kkwwwwkookwwwwkk|kkwkkwkookwkkwkk|kkwkkwkwwkwkkwkk|kokkkkwppwkkkkok|koowwwkwwkwwwook|.koowwwkkwwwook.|..kkoowwwwookk..|....kkkkkkkk....|................',
+  calc: '................|..kkkkkkkkkkkk..|..kggggggggggk..|..kgkkkkkkkkgk..|..kgkLLLLLLkgk..|..kgkLLLkLkkgk..|..kgkkkkkkkkgk..|..kggggggggggk..|..kgwwgwwgrrgk..|..kgwdgwdgrrgk..|..kggggggggggk..|..kgwwgwwgookk..|..kgwdgwdgoogk..|..kggggggggggk..|..kkkkkkkkkkkk..|................',
+  tomb: '................|....kkkkkk......|..kkwwggggkk....|.kwwggggggggk...|.kwggDggDggdk...|.kwDggggggDdk...|.kwggDDDDggdk...|.kwgDDDDDDgdkpp.|.kwggDDDDggdpyyp|.kwggggggggdpyyp|.kggggggggddkpp.|.kggggggggddkG..|.kggggggggddkGL.|LkggggggggdkLGL.|GLGkkkkkkkGLGGLG|.GG.GGGG.GG.GG..',
+  cat: '.kk..........kk.|kssk........kssk|kspsk......kspsk|ksppskkkkkksppsk|kssssBswwsBssssk|ksssBsswwssBsssk|kskkkswwwwskkksk|kkeeekwwwwkeeekk|kkekekwwwwkekekk|kkekekwwwwkekekk|kwkkkwwppwwkkkwk|kwwwwwkwwkwwwwwk|.kwwwwwkkwwwwwk.|..kkwwwwwwwwkk..|....kkkkkkkk....|................',
 }

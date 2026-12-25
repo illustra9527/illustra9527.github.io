@@ -1,43 +1,11 @@
-// 畫桌布。三張透明疊圖，貓夾在天空和山之間：sky.png、cat.png、land.png
+// 畫桌布。三張透明疊圖，貓夾在天空和山之間：sky.png、cat.png（tools/cat.mjs 畫的）、land.png
 // 用法：node tools/wallpaper.mjs
-import { deflateSync, crc32 } from 'node:zlib'
 import { writeFileSync, mkdirSync } from 'node:fs'
+import { B, fbm, hash, noise, pick, png, step } from './pixel.mjs'
 
 const W = 480, H = 270
 const out = new URL('../public/wallpaper/', import.meta.url)
 mkdirSync(out, { recursive: true })
-
-const hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16))
-const png = (w, h, at) => {
-  const raw = Buffer.alloc((w * 4 + 1) * h)
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const c = at(x, y)
-    if (c) raw.set([...hex(c), 255], y * (w * 4 + 1) + 1 + x * 4)
-  }
-  const part = (type, data) => {
-    const body = Buffer.concat([Buffer.from(type), data]), b = Buffer.alloc(body.length + 8)
-    b.writeUInt32BE(data.length, 0); body.copy(b, 4); b.writeUInt32BE(crc32(body), body.length + 4)
-    return b
-  }
-  const head = Buffer.alloc(13); head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head.set([8, 6, 0, 0, 0], 8)
-  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), part('IHDR', head), part('IDAT', deflateSync(raw, { level: 9 })), part('IEND', Buffer.alloc(0))])
-}
-
-// 雜訊
-const hash = (x, y, s) => { let n = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(s, 2147483647); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296 }
-const noise = (x, y, s) => {
-  const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g)
-  return (hash(i, j, s) * (1 - u) + hash(i + 1, j, s) * u) * (1 - v) + (hash(i, j + 1, s) * (1 - u) + hash(i + 1, j + 1, s) * u) * v
-}
-const fbm = (x, y, s) => noise(x, y, s) * .5 + noise(x * 2, y * 2, s + 1) * .3 + noise(x * 4, y * 4, s + 2) * .2
-const step = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v) }
-
-// 4x4 網點：把深淺變成一格一格的顏色交錯
-const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
-const pick = (tones, v, x, y, dot = 1) => {
-  const t = Math.min(tones.length - 1.001, Math.max(0, v * (tones.length - 1))), i = Math.floor(t)
-  return tones[t - i > .5 + ((B[(y & 3) * 4 + (x & 3)] + .5) / 16 - .5) * dot ? i + 1 : i]
-}
 
 // 天空：上面深、靠近地面淺
 const SKY = ['#1f5fd0', '#2f72dc', '#4386e6', '#5c9bee', '#7ab1f4', '#9cc8f8', '#bfddfb']
@@ -114,34 +82,4 @@ const sky = (x, y) => {
 writeFileSync(new URL('sky.png', out), png(W, H, sky))
 writeFileSync(new URL('land.png', out), png(W, H, land))
 
-// 貓：只畫山後面露出來的頭和兩隻手。眼珠另外放，才能跟著滑鼠轉
-const C = { k: '#2a211c', o: '#f0993a', d: '#cf7420', w: '#fff8ec', p: '#f3a7a0', s: '#dcc9b0', e: '#ffffff' }
-const CAT = `
-......kk..................kk......
-.....kook................kook.....
-.....koook..............koook.....
-....kopook..............koopok....
-....koppook............kooppok....
-....kopppook..kkkkkk..koopppok....
-...kooppoookkkoddddokkkooppook....
-...koooooooodooddddoodoooooooook..
-...kooooooooodooddoodooooooooook..
-..koooooooooooooddooooooooooooook.
-..koooookkkkoooooooooookkkkoooook.
-.kooookkeeeekkooooooookkeeeekkooook
-.koooookeeeeeekoooooookeeeeeekooook
-.kooookeeeeeeeekoooookeeeeeeeekoook
-.kddookeeeeeeeekowwookeeeeeeeekoodk
-.koooookeeeeeeeekwwwwkeeeeeeeekoook
-.kddoookeeeeeekwwwwwwkeeeeeekooodk
-.kooooowkkeeeekwwwppwwwkeeeekkwoook
-.koooowwwwkkkkwwwwppwwwwkkkkwwwwook
-..kooowwwwwwwwwwkwkkwkwwwwwwwwwook.
-..koooowwwwwwwwwwkwwkwwwwwwwwwoook.
-...koooowwwwwwwwwwwwwwwwwwwwwoook..
-...koooooowwwwwwwwwwwwwwwwwoooook..
-..koooooooooowwwwwwwwwwwooooooook..
-`.trim().split('\n').map(r => r.replace(/ /g, '.'))
-const cw = Math.max(...CAT.map(r => r.length))
-writeFileSync(new URL('cat.png', out), png(cw, CAT.length, (x, y) => C[CAT[y][x]]))
-console.log('桌布', W, H, '貓', cw, CAT.length)
+console.log('桌布', W, H)

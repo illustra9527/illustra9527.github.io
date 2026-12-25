@@ -14,6 +14,7 @@ function go(id: string) {
     <ul>
       <MenuGroup @go="go" />
       <li class="line"><button @click="go('paint')"><PixelIcon name="paint" />塗鴉板</button></li>
+      <li><button @click="go('calc')"><PixelIcon name="calc" />計算機</button></li>
       <li><button @click="go('about')"><PixelIcon name="cat" />讀我</button></li>
     </ul>
   </nav>

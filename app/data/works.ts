@@ -72,7 +72,7 @@ export const WORKS: Work[] = [
   },
   {
     id: 'cingsin', name: '清新金屬', year: '2026', group: 'site', icon: 'metal',
-    text: '幫朋友的公司做的官方網站，有中文和英文兩種語言。',
+    text: '幫朋友的公司做的官方網站，支援多語系。',
     note: '原始碼沒有公開。',
     tech: ['Nuxt 4', 'Element Plus', 'Tailwind CSS'],
     url: 'https://cingsin-metals.com/',

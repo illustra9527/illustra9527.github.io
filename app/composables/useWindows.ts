@@ -1,4 +1,4 @@
-// 桌面上打開的視窗。編號：作品是 work:<id>，資料夾是 folder:<id>，另外有 paint 和 about
+// 桌面上打開的視窗。編號：作品是 work:<id>，資料夾是 folder:<id>，另外有 paint、calc 和 about
 export interface Win { id: string, x: number, y: number, z: number }
 
 const wins = ref<Win[]>([])

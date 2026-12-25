@@ -20,7 +20,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .btn:focus-visible { outline: 1px dotted #000; outline-offset: -5px }
 
 .desk { position: fixed; inset: 0; height: 100dvh; overflow: hidden }
-.desk h1 { position: absolute; right: 24px; bottom: calc(var(--bar) + 16px); font-size: 36px; line-height: 1; color: #fff; text-shadow: 2px 2px #1d4a12 }
+/* 桌面上的白字：一圈深色外框加右下陰影，壓在雲上也看得清楚 */
+.desk h1, .icons .ico { --t: 1px; --shade: #0b1f45; color: #fff; text-shadow: var(--t) 0 var(--shade), calc(var(--t) * -1) 0 var(--shade), 0 var(--t) var(--shade), 0 calc(var(--t) * -1) var(--shade), var(--t) var(--t) var(--shade), calc(var(--t) * 2) calc(var(--t) * 2) var(--shade), calc(var(--t) * 2) calc(var(--t) * 3) rgb(0 0 0 / .45) }
+.desk h1 { --t: 2px; --shade: #12330b; position: absolute; right: 24px; bottom: calc(var(--bar) + 104px); font-size: 36px; line-height: 1 }
 
 /* 桌面圖示 */
 .icons { position: absolute; inset: 14px auto calc(var(--bar) + 8px) 12px; display: grid; grid-template-rows: repeat(auto-fill, 104px); grid-auto-flow: column; gap: 6px }
@@ -29,7 +31,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .ico { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 120px; padding: 6px 0; line-height: 1.2 }
 .ico .pixel-icon { width: 48px; height: 48px }
 .ico span { padding: 2px 4px; text-wrap: balance }
-.icons .ico { color: #fff; text-shadow: 1px 1px #10306e, 1px 0 #10306e, 0 1px #10306e }
 .ico:focus-visible { outline: none }
 .ico:hover span, .ico:focus-visible span { background: var(--navy); color: #fff; text-shadow: none }
 
@@ -39,6 +40,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .is-folder { width: 540px }
 .is-about { width: 460px }
 .is-paint { width: 390px }
+.is-calc { width: 290px }
 .win header { display: flex; align-items: center; gap: 8px; padding: 3px 3px 3px 7px; background: #6e6e6e; color: #fff; cursor: grab; user-select: none; touch-action: none }
 .win.top header { background: linear-gradient(90deg, var(--navy), #2b7fc4) }
 .win header:active { cursor: grabbing }
@@ -71,6 +73,12 @@ ul.folder { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px
 .inks .on { outline: 2px solid #000; outline-offset: -6px }
 .inks .clear { grid-column: 1 / -1; height: 34px; margin-top: 6px }
 
+.is-calc .win-body { padding: 10px }
+.calc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px }
+.calc output { grid-column: 1 / -1; padding: 10px 12px; margin-bottom: 4px; font-size: 24px; line-height: 1.2; text-align: right; overflow: hidden; white-space: nowrap }
+.calc .btn { height: 44px; padding: 0 }
+.calc .op { color: #a01818 }
+
 /* 工作列和開始選單 */
 .bar { position: absolute; inset: auto 0 0; height: var(--bar); display: flex; align-items: center; gap: 6px; padding: 5px 6px 3px; background: var(--face); box-shadow: inset 0 1px var(--mid), inset 0 2px var(--hi) }
 .bar .btn { height: 34px; padding: 0 10px }
@@ -93,14 +101,18 @@ ul.folder { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px
 .sub { position: absolute; left: calc(100% - 2px); top: -3px; padding: 3px; min-width: 260px }
 .menu > ul > .group:nth-child(n + 4) > .sub { top: auto; bottom: -3px }
 
+/* 窄一點時，讓開岩山上的猴子 */
+@media (max-width: 1400px) {
+  .desk h1 { bottom: calc(var(--bar) + 150px) }
+}
 @media (max-width: 760px) {
   body { font-size: 16px }
-  .desk h1 { right: 14px; bottom: calc(var(--bar) + 12px); font-size: 24px }
+  .desk h1 { --t: 1px; right: 14px; bottom: calc(var(--bar) + 160px); font-size: 24px }
   .icons { inset: 10px 4px auto; grid: auto / repeat(4, 1fr); gap: 4px 0 }
   .icons .next { grid-row-start: auto }
   .ico { width: 100% }
   .icons li { min-width: 0 }
-  .win, .is-folder, .is-about, .is-paint { left: 8px; width: calc(100vw - 16px) }
+  .win, .is-folder, .is-about, .is-paint, .is-calc { left: 8px; width: calc(100vw - 16px) }
   .win h2 { font-size: 16px }
   .win header .btn { width: 36px; height: 34px; line-height: 34px }
   .win-body { padding: 10px }

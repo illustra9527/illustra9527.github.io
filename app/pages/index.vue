@@ -11,6 +11,7 @@ const icons = [
   { id: 'about', name: '讀我', icon: 'cat' },
   ...FEATURED.map(id => ({ id: 'work:' + id, name: work(id).name, icon: work(id).icon })),
   { id: 'paint', name: '塗鴉板', icon: 'paint' },
+  { id: 'calc', name: '計算機', icon: 'calc' },
   ...GROUPS.filter(g => !g.parent).map(g => ({ id: 'folder:' + g.id, name: g.name, icon: 'folder' })),
 ]
 // 視窗編號 → 標題和圖示
@@ -45,6 +46,7 @@ useSeoMeta({
   <main class="desk" @pointerdown="menu = false">
     <WallPaper />
     <h1>illustra9527 的桌面</h1>
+    <ZooStage />
     <ul class="icons">
       <li v-for="i in icons" :key="i.id" :class="{ next: i.id === 'folder:' + GROUPS[0]!.id }">
         <button class="ico" @click="show(i.id)"><PixelIcon :name="i.icon" /><span>{{ i.name }}</span></button>
@@ -56,6 +58,7 @@ useSeoMeta({
         <WorkInfo v-if="w.id.startsWith('work:')" :work="work(w.id.slice(5))" />
         <FolderView v-else-if="w.id.startsWith('folder:')" :group="w.id.slice(7)" />
         <PaintPad v-else-if="w.id === 'paint'" />
+        <CalcPad v-else-if="w.id === 'calc'" />
         <AboutInfo v-else />
       </DeskWindow>
     </div>
