@@ -10,7 +10,7 @@
 
 ## 桌面上有什麼
 
-- **小猿山**：紀念日本的小猴子パンチ。他會拖著娃娃走、趴在牠身上睡、玩橘球、扛樹枝。每天 11 點和 14 點（台灣時間），飼育員會來餵食。
+- **小猿山**：紀念日本的小猴子パンチ。他會拖著娃娃走、趴在牠身上睡、玩橘球、撿樹枝、躲進水泥塊。每天 11 點和 14 點（台灣時間），飼育員會來餵食。
 - **山後面的貓**：動一下滑鼠，牠會探頭出來，可以摸。紀念我養的貓。
 - **新資料夾1**：重新畫成像素風的迷因貓。
 - **新文字1.txt**：一些沒有意義的名言。
@@ -20,7 +20,7 @@
 
 | 分類 | 作品 |
 |---|---|
-| 工具 | [素描光影觀察台](https://illustra9527.github.io/sketch-light/)、[Claude 用量狀態列](https://github.com/illustra9527/claude-usage-statusline)、[點點卡回饋試算](https://illustra9527.github.io/skbank-ou-offer/)、[TDEE 計算](https://illustra9527.github.io/portfolio2021/#/tdee) |
+| 工具 | [素描光影觀察台](https://illustra9527.github.io/sketch-light/)、[Claude 用量狀態列](https://github.com/illustra9527/claude-usage-statusline)、[パンチ的猿山](https://illustra9527.github.io/punch-monkey/)、[點點卡回饋試算](https://illustra9527.github.io/skbank-ou-offer/)、[TDEE 計算](https://illustra9527.github.io/portfolio2021/#/tdee) |
 | 遊戲 | [猜數字](https://illustra9527.github.io/portfolio2021/#/game)、[猜數字（2019）](https://illustra9527.github.io/exercise/20191102_GuessNumberGame.html) |
 | 幫人做的網站 | [清新金屬](https://cingsin-metals.com/)、[嘉惠美食](https://illustra9527.github.io/food-page/) |
 | 指南與筆記 | [抹茶保存指南](https://illustra9527.github.io/matcha-guide/)、[前端筆記](https://illustra9527.github.io/notes_book/) |

@@ -2,12 +2,13 @@
 export const COLORS: Record<string, string> = {
   k: '#1b1b1b', w: '#ffffff', g: '#c3c3c3', d: '#7d7d7d', D: '#4a4a4a', y: '#ffd94a', Y: '#fff6c0',
   r: '#c92a1e', o: '#f28a1c', n: '#0a1a80', b: '#2f6fd0', c: '#9cc8f8', G: '#3f8a2e', L: '#9ccf55',
-  B: '#6b3f22', s: '#b98a5e', p: '#f3a7a0', m: '#e3a02c', e: '#a3aa5c',
+  B: '#6b3f22', s: '#b98a5e', p: '#f3a7a0', m: '#e3a02c', e: '#a3aa5c', f: '#5e4e3e',
 }
 
 export const ICONS: Record<string, string> = {
   sketch: '................|.....kkkkkk.....|...kkwwwwggkk...|..kwwwwwwgggdk..|..kwYYwwwggddk..|.kwwYYwwgggdddk.|.kwwwwwwgggdddk.|.kwwwwwggggddDk.|.kwwwwgggggddDk.|.kgwggggggdddDk.|..kggggggdddDk..|..kgggggddddDk..|...kkddddDDkkDDD|.....kkkkkkDDDDD|......DDDDDDDDD.|................',
   status: '................|gggggggggggggggk|gnnnnnnnnnnnngwk|gkkkkkkkkkkkkkkk|gkLkkkkkkkkkkkkk|gkkLkGGGGGGGkkkk|gkLkkkkkkkkkkkkk|gkkkkkkkkkkkkkkk|gkkkkGGGGkkkkkkk|gkkkkkkkkkkkkkkk|gkkkkyyyyyyyyykk|gkkkkkkkkkkkkkkk|gkkkkkkkkkkkkkkk|gkkkkkkkkkkkkkkk|kkkkkkkkkkkkkkkk|................',
+  punch: '................|.....kk..kk.....|....kffkkffk....|...kffffffffk...|..kffffffffffk..|..kffppffppffk..|.kkfppppppppfkk.|kpkfppkppkppfkpk|kpkfppkppkppfkpk|.kkfppppppppfkk.|..kfpppkkpppfk..|..kffppppppffk..|...kffppppffk...|....kkffffkk....|......kkkk......|................',
   card: '................|................|kkkkkkkkkkkkkkkk|krrrrrrrrrrrrrrk|krrrrrrrrrrrrrrk|kDDDDDDDDDDDDDDk|kDDDDDDDDDDDDDDk|krrrrrrrrrrrrrrk|kryyyrrrrrrrrrrk|krymyrrrrrwwrwwk|kryyyrrrrrrrrrrk|krrrrrrrrrrrrrrk|kkkkkkkkkkkkkkkk|................|................|................',
   fire: '.......r........|.......rr.......|......rrr.......|......rrrr..r...|.....rrorr..rr..|..r..rroorr.rr..|..rr.roooorrrr..|.rrrrrooooorrr..|.rrorooyyooorrr.|.rroooyyyyooorr.|.rrooyyyyyyoorr.|.rrooyyYYyyoorr.|..rrooyYYyoorr..|..rrrooyyoorrr..|....rrrrrrrr....|................',
   guess: '................|..kkkkkkkkkkkk..|.kyyyyyyyyyyyyk.|.kyyykkkkkkyyyk.|.kyykkyyyykkyyk.|.kyykkyyyykkyyk.|.kyyyyyyyykkyyk.|.kyyyyyykkkyyyk.|.kyyyyykkyyyyyk.|.kyyyyykkyyyyyk.|.kyyyyyyyyyyyyk.|.kyyyyykkyyyyok.|.kyyyyykkyyyook.|.kyyyyyyyyyoook.|..kkkkkkkkkkkk..|................',

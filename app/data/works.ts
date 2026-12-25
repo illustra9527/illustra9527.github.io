@@ -46,6 +46,13 @@ export const WORKS: Work[] = [
     code: repo + 'claude-usage-statusline',
   },
   {
+    id: 'punch', name: 'パンチ的猿山', year: '2026', group: 'tool', icon: 'punch',
+    text: '裝到電腦的 Chrome，小猴子パンチ就會在你打開的網頁底部走動。也有網頁版，還有他的年表。',
+    note: '非官方的紀念作品，和市川市動植物園無關。',
+    tech: ['TypeScript', 'Canvas 2D', 'Chrome 套件', 'Vite'],
+    url: page + 'punch-monkey/', code: repo + 'punch-monkey',
+  },
+  {
     id: 'ou', name: '點點卡回饋試算', year: '2022', group: 'tool', icon: 'card',
     text: '填這個月的消費，算信用卡可以拿到多少回饋。',
     note: '這是 2022 年版本。銀行的回饋方案後來改過，算出來的數字只能當紀錄看。',
