@@ -15,7 +15,7 @@ for (const w of WORKS.filter(w => (w.url || w.code) && (!only.length || only.inc
     const url = process.env['URL_' + w.id] ?? w.url ?? w.code
     const res = await page.goto(url, { waitUntil: 'load', timeout: 40000 })
     if (w.id === 'portfolio2020') await page.addStyleTag({ content: 'nav { visibility: hidden }' }) // 導覽列有本名
-    await page.waitForTimeout(w.id === 'sketch' ? 12000 : 3500)
+    await page.waitForTimeout(['sketch', 'figure'].includes(w.id) ? 12000 : 3500)
     await page.screenshot({ path: `${tmp}/${w.id}.png` })
     execFileSync(process.env.FFMPEG ?? 'ffmpeg', ['-v', 'error', '-y', '-i', `${tmp}/${w.id}.png`, '-vf', 'scale=640:400:flags=lanczos', '-c:v', 'libwebp', '-quality', '82', `public/shots/${w.id}.webp`])
     console.log(w.id, res.status())

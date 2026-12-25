@@ -38,7 +38,7 @@ onMounted(() => {
 onUnmounted(() => clearInterval(clock))
 
 const title = 'illustra9527 的桌面'
-const description = '我做的網頁和小工具：素描光影觀察台、抹茶保存指南、猜數字，還有 2019 年以來的練習和歷年作品集。'
+const description = '我做的網頁和小工具：素描光影觀察台、人體構造觀察台、抹茶保存指南、猜數字，還有 2019 年以來的練習和歷年作品集。'
 useSeoMeta({
   title, description, ogTitle: title, ogDescription: description, ogType: 'website', ogLocale: 'zh_TW',
   ogUrl: 'https://illustra9527.github.io/', ogImage: 'https://illustra9527.github.io/og.png', twitterCard: 'summary_large_image',

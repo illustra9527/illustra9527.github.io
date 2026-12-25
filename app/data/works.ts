@@ -40,6 +40,12 @@ export const WORKS: Work[] = [
     url: page + 'sketch-light/', code: repo + 'sketch-light',
   },
   {
+    id: 'figure', name: '人體構造觀察台', year: '2026', group: 'tool', icon: 'figure',
+    text: '練人體速寫用的。選姿勢或手勢，把鏡頭繞到想看的角度，看動態、透視和明暗。也可以換成方塊，或讓它自動換姿勢連續畫。',
+    tech: ['TypeScript', 'WebGPU', 'Vite', 'Blender'],
+    url: page + 'figure-light/', code: repo + 'figure-light',
+  },
+  {
     id: 'status', name: 'Claude 用量狀態列', year: '2026', group: 'tool', icon: 'status',
     text: '在終端機裡看 Claude Code 的方案還剩多少可以用，不必另外開網頁查。',
     tech: ['JavaScript', 'Node.js'],

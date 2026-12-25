@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://illustra9527.github.io/sketch-light/sitemap.xml
+Sitemap: https://illustra9527.github.io/figure-light/sitemap.xml

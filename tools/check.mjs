@@ -3,7 +3,7 @@
 // 用法：node tools/check.mjs（pnpm generate 會自動先跑）
 import { readdirSync } from 'node:fs'
 
-const fixed = ['exercise', 'favicon.png', 'og.png', 'shots', '.DS_Store']
+const fixed = ['exercise', 'favicon.png', 'og.png', 'robots.txt', 'shots', '.DS_Store']
 const wrong = readdirSync('public').filter(f => !fixed.includes(f))
 if (wrong.length) {
   console.error(`public/ 不能放 ${wrong.join('、')}，請移到 app/assets/ 再用 import 載入`)

@@ -20,7 +20,7 @@
 
 | 分類 | 作品 |
 |---|---|
-| 工具 | [素描光影觀察台](https://illustra9527.github.io/sketch-light/)、[Claude 用量狀態列](https://github.com/illustra9527/claude-usage-statusline)、[パンチ的猿山](https://illustra9527.github.io/punch-monkey/)、[點點卡回饋試算](https://illustra9527.github.io/skbank-ou-offer/)、[TDEE 計算](https://illustra9527.github.io/portfolio2021/#/tdee) |
+| 工具 | [素描光影觀察台](https://illustra9527.github.io/sketch-light/)、[人體構造觀察台](https://illustra9527.github.io/figure-light/)、[Claude 用量狀態列](https://github.com/illustra9527/claude-usage-statusline)、[パンチ的猿山](https://illustra9527.github.io/punch-monkey/)、[點點卡回饋試算](https://illustra9527.github.io/skbank-ou-offer/)、[TDEE 計算](https://illustra9527.github.io/portfolio2021/#/tdee) |
 | 遊戲 | [猜數字](https://illustra9527.github.io/portfolio2021/#/game)、[猜數字（2019）](https://illustra9527.github.io/exercise/20191102_GuessNumberGame.html) |
 | 幫人做的網站 | [清新金屬](https://cingsin-metals.com/)、[嘉惠美食](https://illustra9527.github.io/food-page/) |
 | 指南與筆記 | [抹茶保存指南](https://illustra9527.github.io/matcha-guide/)、[前端筆記](https://illustra9527.github.io/notes_book/) |

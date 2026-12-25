@@ -7,6 +7,7 @@ export const COLORS: Record<string, string> = {
 
 export const ICONS: Record<string, string> = {
   sketch: '................|.....kkkkkk.....|...kkwwwwggkk...|..kwwwwwwgggdk..|..kwYYwwwggddk..|.kwwYYwwgggdddk.|.kwwwwwwgggdddk.|.kwwwwwggggddDk.|.kwwwwgggggddDk.|.kgwggggggdddDk.|..kggggggdddDk..|..kgggggddddDk..|...kkddddDDkkDDD|.....kkkkkkDDDDD|......DDDDDDDDD.|................',
+  figure: '..kk............|.kwwk..kkkk.....|.kwwk.kwwggk....|..kwk.kwwggk....|..kwwk.kwgk.....|...kwwkkkkkk....|....kwwwwggwk...|.....kkwwggkwk..|......kwwgdkwk..|......kkkkkkgk..|.....kwwkggkkk..|.....kwwkkggk...|....kwwk..kggk..|....kwgk..kgdk..|...kwwgk..kggdk.|...kkkkk..kkkkk.',
   status: '................|gggggggggggggggk|gnnnnnnnnnnnngwk|gkkkkkkkkkkkkkkk|gkLkkkkkkkkkkkkk|gkkLkGGGGGGGkkkk|gkLkkkkkkkkkkkkk|gkkkkkkkkkkkkkkk|gkkkkGGGGkkkkkkk|gkkkkkkkkkkkkkkk|gkkkkyyyyyyyyykk|gkkkkkkkkkkkkkkk|gkkkkkkkkkkkkkkk|gkkkkkkkkkkkkkkk|kkkkkkkkkkkkkkkk|................',
   punch: '................|.....kk..kk.....|....kffkkffk....|...kffffffffk...|..kffffffffffk..|..kffppffppffk..|.kkfppppppppfkk.|kpkfppkppkppfkpk|kpkfppkppkppfkpk|.kkfppppppppfkk.|..kfpppkkpppfk..|..kffppppppffk..|...kffppppffk...|....kkffffkk....|......kkkk......|................',
   card: '................|................|kkkkkkkkkkkkkkkk|krrrrrrrrrrrrrrk|krrrrrrrrrrrrrrk|kDDDDDDDDDDDDDDk|kDDDDDDDDDDDDDDk|krrrrrrrrrrrrrrk|kryyyrrrrrrrrrrk|krymyrrrrrwwrwwk|kryyyrrrrrrrrrrk|krrrrrrrrrrrrrrk|kkkkkkkkkkkkkkkk|................|................|................',
