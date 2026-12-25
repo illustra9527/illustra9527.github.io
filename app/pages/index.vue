@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { FEATURED, GROUPS, WORKS } from '~/data/works'
+import { PICS } from '~/data/pics'
+import { WORKS } from '~/data/works'
 
 const { wins, top, show, raise } = useWindows()
 const menu = ref(false)
@@ -7,19 +8,22 @@ const start = useTemplateRef('start')
 const time = ref('')
 
 const work = (id: string) => WORKS.find(w => w.id === id)!
+// 桌面上只放這三個，作品和小工具都在開始選單
 const icons = [
   { id: 'about', name: '讀我', icon: 'cat' },
-  ...FEATURED.map(id => ({ id: 'work:' + id, name: work(id).name, icon: work(id).icon })),
+  { id: 'pics', name: '新資料夾1', icon: 'folder' },
+  { id: 'txt', name: '新文字1.txt', icon: 'txt' },
+]
+const tools = [
   { id: 'paint', name: '塗鴉板', icon: 'paint' },
   { id: 'calc', name: '計算機', icon: 'calc' },
-  ...GROUPS.filter(g => !g.parent).map(g => ({ id: 'folder:' + g.id, name: g.name, icon: 'folder' })),
 ]
 // 視窗編號 → 標題和圖示
 function face(id: string) {
   const [kind, key] = id.split(':') as [string, string]
   if (kind === 'work') return work(key)
-  if (kind === 'folder') return { name: GROUPS.find(g => g.id === key)!.name, icon: 'folder' }
-  return icons.find(i => i.id === id)!
+  if (kind === 'pic') return { name: PICS.find(p => p.id === key)!.name + '.png', icon: 'hills' }
+  return [...icons, ...tools].find(i => i.id === id)!
 }
 
 function tick() {
@@ -30,7 +34,6 @@ let clock: ReturnType<typeof setInterval>
 onMounted(() => {
   tick()
   clock = setInterval(tick, 5000)
-  if (!isPhone() && !wins.value.length) show('work:sketch', [Math.min(330, window.innerWidth - 700), 70])
 })
 onUnmounted(() => clearInterval(clock))
 
@@ -48,7 +51,7 @@ useSeoMeta({
     <h1>illustra9527 的桌面</h1>
     <ZooStage />
     <ul class="icons">
-      <li v-for="i in icons" :key="i.id" :class="{ next: i.id === 'folder:' + GROUPS[0]!.id }">
+      <li v-for="i in icons" :key="i.id">
         <button class="ico" @click="show(i.id)"><PixelIcon :name="i.icon" /><span>{{ i.name }}</span></button>
       </li>
     </ul>
@@ -56,7 +59,9 @@ useSeoMeta({
     <div class="wins">
       <DeskWindow v-for="w in wins" :key="w.id" :win="w" :title="face(w.id).name" :icon="face(w.id).icon" :class="'is-' + w.id.split(':')[0]">
         <WorkInfo v-if="w.id.startsWith('work:')" :work="work(w.id.slice(5))" />
-        <FolderView v-else-if="w.id.startsWith('folder:')" :group="w.id.slice(7)" />
+        <PicFolder v-else-if="w.id === 'pics'" />
+        <PicView v-else-if="w.id.startsWith('pic:')" :id="w.id.slice(4)" />
+        <TextNote v-else-if="w.id === 'txt'" />
         <PaintPad v-else-if="w.id === 'paint'" />
         <CalcPad v-else-if="w.id === 'calc'" />
         <AboutInfo v-else />

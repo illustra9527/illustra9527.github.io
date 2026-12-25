@@ -7,16 +7,22 @@ const emit = defineEmits<{ go: [id: string] }>()
 const groups = GROUPS.filter(g => g.parent === props.group)
 const works = WORKS.filter(w => w.group === props.group)
 const open = ref('')
+let byMouse = false
 
 // 滑鼠移過去就展開；手機沒有滑鼠，改用點的
 function hover(e: PointerEvent, id: string) {
-  if (e.pointerType === 'mouse') open.value = id
+  byMouse = e.pointerType === 'mouse'
+  if (byMouse) open.value = id
+}
+// 用滑鼠點的時候，滑過去就已經展開了，不要又收起來
+function toggle(e: MouseEvent, id: string) {
+  open.value = open.value === id && !(byMouse && e.detail) ? '' : id // detail 是 0 代表用鍵盤按的
 }
 </script>
 
 <template>
   <li v-for="g in groups" :key="g.id" class="group" @pointerenter="hover($event, g.id)">
-    <button :aria-expanded="open === g.id" @click="open = open === g.id ? '' : g.id">
+    <button :aria-expanded="open === g.id" @click="toggle($event, g.id)">
       <PixelIcon name="folder" />{{ g.name }}<i class="more" />
     </button>
     <ul v-show="open === g.id" class="sub bevel">

@@ -65,7 +65,7 @@ onUnmounted(() => stop())
       ref="spot" class="punch" :class="{ on: note }" hidden aria-label="日本猴子パンチ"
       @pointerenter="note = true" @pointerleave="note = false" @focus="note = true" @blur="note = false" @click="note = true"
     >
-      <span v-show="note" class="bubble">僅此紀念日本猴子パンチ　2025-2026.12</span>
+      <span v-show="note" class="bubble">僅此紀念日本猴子パンチ　2025.7-2026.12</span>
     </button>
   </div>
 </template>

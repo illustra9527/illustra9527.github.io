@@ -4,14 +4,10 @@ import { writeFileSync } from 'node:fs'
 import { hash, noise, png, rig } from './pixel.mjs'
 
 const S = 52, X = 26, Y = 27
-const { sheet, at, set, part, ell, frame } = rig(S)
+const { sheet, at, set, ell, tri, frame } = rig(S)
 const WHITE = ['#d3cac0', '#f4efe8', '#ffffff'], TABBY = ['#6b5136', '#94754f', '#b7966b'], PINK = ['#d98a84', '#f2aaa2', '#f9c9c2'], EYE = ['#6f7a3c', '#a3aa5c', '#cdd088']
 const LINE = '#2b1d16', STRIPE = '#46331f'
 
-const tri = (p, q, r, mat, edge) => { // 三角形的耳朵
-  const side = (a, b, x, y) => (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])
-  part((x, y) => { const s = [side(p, q, x, y), side(q, r, x, y), side(r, p, x, y)]; return (s.every(v => v >= 0) || s.every(v => v <= 0)) && [(x - (p[0] + q[0] + r[0]) / 3) / 6, (y - (p[1] + q[1] + r[1]) / 3) / 8] }, mat, edge)
-}
 const cat = (flat, shut) => {
   for (const d of [-1, 1]) { // 耳朵：豎起來，或往兩邊壓平
     const at = (x, y) => [X + d * x, y]

@@ -149,4 +149,3 @@ export const WORKS: Work[] = [
 ]
 
 /** 直接放在桌面上的作品，其他的收在資料夾裡 */
-export const FEATURED = ['sketch', 'cingsin', 'matcha', 'burger']

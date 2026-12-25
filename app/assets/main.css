@@ -26,8 +26,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 /* 桌面圖示 */
 .icons { position: absolute; inset: 14px auto calc(var(--bar) + 8px) 12px; display: grid; grid-template-rows: repeat(auto-fill, 104px); grid-auto-flow: column; gap: 6px }
-/* 資料夾從新的一欄開始 */
-.icons .next { grid-row-start: 1 }
 .ico { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 120px; padding: 6px 0; line-height: 1.2 }
 .ico .pixel-icon { width: 48px; height: 48px }
 .ico span { padding: 2px 4px; text-wrap: balance }
@@ -37,7 +35,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* 視窗 */
 .wins { position: absolute; inset: 0 0 var(--bar); pointer-events: none; isolation: isolate }
 .win { position: absolute; left: 0; top: 0; width: 660px; padding: 3px; pointer-events: auto; outline: none }
-.is-folder { width: 540px }
+.is-pics { width: 540px }
+.is-pic { width: 538px }
+.is-txt { width: 500px }
 .is-about { width: 460px }
 .is-paint { width: 390px }
 .is-calc { width: 290px }
@@ -57,8 +57,19 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .work dt { color: #4a4a4a }
 .acts { display: flex; flex-wrap: wrap; gap: 8px }
 
-.is-folder .win-body { padding: 8px }
-ul.folder { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; min-height: 170px; padding: 12px; align-content: start; justify-items: center }
+.about p + p { margin-top: 8px }
+.is-pic .win-body { max-height: 62dvh } /* 長長貓要捲著看 */
+.picture { display: block; width: 100%; padding: 2px }
+.picture img { display: block; width: 100%; height: auto; image-rendering: pixelated }
+button.picture { touch-action: none; -webkit-touch-callout: none; user-select: none }
+.picture:focus-visible { outline: 2px dotted #000; outline-offset: 2px }
+.note-text { padding: 12px 14px; max-height: 340px; overflow: auto }
+.note-text p + p { margin-top: 8px }
+
+.is-pics .win-body, .is-pic .win-body, .is-txt .win-body { padding: 8px }
+.folder .ico { width: 144px }
+.folder img { width: 128px; height: 96px; object-fit: cover; object-position: top; image-rendering: pixelated }
+ul.folder { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 8px; min-height: 170px; padding: 12px; align-content: start; justify-items: center }
 .status-line { padding: 6px 4px 0 }
 
 .about { display: grid; grid-template-columns: auto 1fr; gap: 18px }
@@ -109,15 +120,14 @@ ul.folder { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px
   body { font-size: 16px }
   .desk h1 { --t: 1px; right: 14px; bottom: calc(var(--bar) + 160px); font-size: 24px }
   .icons { inset: 10px 4px auto; grid: auto / repeat(4, 1fr); gap: 4px 0 }
-  .icons .next { grid-row-start: auto }
   .ico { width: 100% }
   .icons li { min-width: 0 }
-  .win, .is-folder, .is-about, .is-paint, .is-calc { left: 8px; width: calc(100vw - 16px) }
+  .win, .is-pics, .is-pic, .is-txt, .is-about, .is-paint, .is-calc { left: 8px; width: calc(100vw - 16px) }
   .win h2 { font-size: 16px }
   .win header .btn { width: 36px; height: 34px; line-height: 34px }
   .win-body { padding: 10px }
   .work { grid-template-columns: 1fr; gap: 12px }
-  ul.folder { grid-template-columns: repeat(3, 1fr); padding: 10px 4px }
+  ul.folder { grid-template-columns: repeat(2, 1fr); padding: 10px 4px }
   .tasks .btn:not(.on) { display: none }
   .bar time { min-width: 100px; padding: 6px 8px }
   .menu { width: 280px; max-height: calc(100dvh - var(--bar) - 12px); overflow: auto }
