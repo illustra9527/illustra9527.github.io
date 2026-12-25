@@ -4,7 +4,10 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'zh-Hant-TW' },
-      meta: [{ name: 'theme-color', content: '#c6c6c6' }],
+      meta: [
+        { name: 'theme-color', content: '#c6c6c6' },
+        { name: 'google-site-verification', content: 'BWbXmdO2MtLdyuCx_S22TNLIybkY--ne6cAEkiMTp-4' },
+      ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
         { rel: 'canonical', href: 'https://illustra9527.github.io/' },
