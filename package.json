@@ -1,0 +1,23 @@
+{
+  "name": "illustra9527-home",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "font": "node tools/font.mjs",
+    "generate": "node tools/font.mjs && nuxt generate",
+    "preview": "npx serve .output/public",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "subset-font": "^2.10.0",
+    "typescript": "~5.9.3",
+    "vue-tsc": "^3.4.4"
+  }
+}

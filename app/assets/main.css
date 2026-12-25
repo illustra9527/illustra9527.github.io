@@ -1,0 +1,115 @@
+/* 字型是俐方體 11 號，大小用 12 的倍數或 18 才會清楚 */
+@font-face { font-family: Cubic; src: url(/fonts/cubic.woff2) format("woff2"); font-display: swap }
+
+:root {
+  --face: #c6c6c6; --hi: #fff; --mid: #dfdfdf; --lo: #808080; --ink: #111; --navy: #0a1a80; --bar: 44px;
+}
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; overflow: hidden; color: var(--ink); font: 18px/1.4 Cubic, "PingFang TC", "Microsoft JhengHei", sans-serif; -webkit-font-smoothing: none }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; font-weight: 400 }
+ul { list-style: none }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0 }
+.pixel-icon { display: block; flex: none; width: 16px; height: 16px }
+
+/* 立體的邊 */
+.bevel, .btn { background: var(--face); box-shadow: inset -1px -1px #000, inset 1px 1px var(--hi), inset -2px -2px var(--lo), inset 2px 2px var(--mid) }
+.sunken { background: #fff; box-shadow: inset 1px 1px var(--lo), inset -1px -1px var(--hi), inset 2px 2px #000, inset -2px -2px var(--mid) }
+.btn { display: inline-block; padding: 7px 18px; color: var(--ink); text-decoration: none; white-space: nowrap }
+.btn:active, .btn.on { box-shadow: inset 1px 1px #000, inset -1px -1px var(--hi), inset 2px 2px var(--lo) }
+.btn:focus-visible { outline: 1px dotted #000; outline-offset: -5px }
+
+.desk { position: fixed; inset: 0; height: 100dvh; overflow: hidden }
+.desk h1 { position: absolute; right: 24px; bottom: calc(var(--bar) + 16px); font-size: 36px; line-height: 1; color: #fff; text-shadow: 2px 2px #1d4a12 }
+
+/* 桌面圖示 */
+.icons { position: absolute; inset: 14px auto calc(var(--bar) + 8px) 12px; display: grid; grid-template-rows: repeat(auto-fill, 104px); grid-auto-flow: column; gap: 6px }
+/* 資料夾從新的一欄開始 */
+.icons .next { grid-row-start: 1 }
+.ico { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 120px; padding: 6px 0; line-height: 1.2 }
+.ico .pixel-icon { width: 48px; height: 48px }
+.ico span { padding: 2px 4px; text-wrap: balance }
+.icons .ico { color: #fff; text-shadow: 1px 1px #10306e, 1px 0 #10306e, 0 1px #10306e }
+.ico:focus-visible { outline: none }
+.ico:hover span, .ico:focus-visible span { background: var(--navy); color: #fff; text-shadow: none }
+
+/* 視窗 */
+.wins { position: absolute; inset: 0 0 var(--bar); pointer-events: none; isolation: isolate }
+.win { position: absolute; left: 0; top: 0; width: 660px; padding: 3px; pointer-events: auto; outline: none }
+.is-folder { width: 540px }
+.is-about { width: 460px }
+.is-paint { width: 390px }
+.win header { display: flex; align-items: center; gap: 8px; padding: 3px 3px 3px 7px; background: #6e6e6e; color: #fff; cursor: grab; user-select: none; touch-action: none }
+.win.top header { background: linear-gradient(90deg, var(--navy), #2b7fc4) }
+.win header:active { cursor: grabbing }
+.win h2 { flex: 1; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.win header .btn { width: 28px; height: 26px; padding: 0; line-height: 26px }
+.win-body { max-height: calc(100dvh - var(--bar) - 60px); overflow: auto; padding: 14px }
+
+.work { display: grid; grid-template-columns: 320px 1fr; gap: 18px }
+.shot { display: block; align-self: start; padding: 2px }
+.shot img { display: block; width: 100%; height: auto }
+.work-text > * + * { margin-top: 12px }
+.note { padding: 7px 10px; background: #fff6c0; box-shadow: inset 0 0 0 1px #b9a24a }
+.work dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px }
+.work dt { color: #4a4a4a }
+.acts { display: flex; flex-wrap: wrap; gap: 8px }
+
+.is-folder .win-body { padding: 8px }
+ul.folder { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; min-height: 170px; padding: 12px; align-content: start; justify-items: center }
+.status-line { padding: 6px 4px 0 }
+
+.about { display: grid; grid-template-columns: auto 1fr; gap: 18px }
+.about .pixel-icon { width: 80px; height: 80px }
+.about .acts { margin-top: 12px }
+
+.is-paint .win-body { padding: 8px }
+.paint { display: grid; grid-template-columns: 60px 1fr; gap: 8px }
+.paint canvas { display: block; width: 100%; touch-action: none; cursor: crosshair }
+.inks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; align-content: start }
+.inks .btn { height: 29px; padding: 0 }
+.inks .on { outline: 2px solid #000; outline-offset: -6px }
+.inks .clear { grid-column: 1 / -1; height: 34px; margin-top: 6px }
+
+/* 工作列和開始選單 */
+.bar { position: absolute; inset: auto 0 0; height: var(--bar); display: flex; align-items: center; gap: 6px; padding: 5px 6px 3px; background: var(--face); box-shadow: inset 0 1px var(--mid), inset 0 2px var(--hi) }
+.bar .btn { height: 34px; padding: 0 10px }
+.start { display: flex; align-items: center; gap: 8px }
+.start .pixel-icon { width: 24px; height: 24px }
+.tasks { flex: 1; display: flex; gap: 4px; min-width: 0 }
+.tasks .btn { flex: 0 1 190px; display: flex; align-items: center; gap: 7px; min-width: 0 }
+.tasks span { overflow: hidden; text-overflow: ellipsis }
+.bar time { padding: 4px 12px; min-width: 116px; min-height: 34px; text-align: center; box-shadow: inset 1px 1px var(--lo), inset -1px -1px var(--hi) }
+
+.menu { position: absolute; left: 5px; bottom: calc(var(--bar) - 2px); display: flex; padding: 3px; width: 290px }
+.menu-side { writing-mode: vertical-rl; rotate: 180deg; padding: 10px 5px; background: linear-gradient(var(--navy), #2b7fc4); color: #fff; font-size: 24px; line-height: 1 }
+.menu > ul { flex: 1 }
+.menu li { position: relative }
+.menu .line { margin-top: 4px; padding-top: 4px; box-shadow: inset 0 1px var(--lo), inset 0 2px var(--hi) }
+.menu button, .menu a { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; color: var(--ink); text-align: left; text-decoration: none; white-space: nowrap }
+.menu .pixel-icon { width: 24px; height: 24px }
+.menu .more { margin-left: auto; border: 6px solid transparent; border-left-color: currentColor; border-right: 0 }
+.menu button:hover, .menu a:hover, .menu [aria-expanded=true], .menu :focus-visible { background: var(--navy); color: #fff; outline: none }
+.sub { position: absolute; left: calc(100% - 2px); top: -3px; padding: 3px; min-width: 260px }
+.menu > ul > .group:nth-child(n + 4) > .sub { top: auto; bottom: -3px }
+
+@media (max-width: 760px) {
+  body { font-size: 16px }
+  .desk h1 { right: 14px; bottom: calc(var(--bar) + 12px); font-size: 24px }
+  .icons { inset: 10px 4px auto; grid: auto / repeat(4, 1fr); gap: 4px 0 }
+  .icons .next { grid-row-start: auto }
+  .ico { width: 100% }
+  .icons li { min-width: 0 }
+  .win, .is-folder, .is-about, .is-paint { left: 8px; width: calc(100vw - 16px) }
+  .win h2 { font-size: 16px }
+  .win header .btn { width: 36px; height: 34px; line-height: 34px }
+  .win-body { padding: 10px }
+  .work { grid-template-columns: 1fr; gap: 12px }
+  ul.folder { grid-template-columns: repeat(3, 1fr); padding: 10px 4px }
+  .tasks .btn:not(.on) { display: none }
+  .bar time { min-width: 100px; padding: 6px 8px }
+  .menu { width: 280px; max-height: calc(100dvh - var(--bar) - 12px); overflow: auto }
+  .menu button, .menu a { padding: 10px 12px }
+  .menu .more { rotate: 90deg }
+  .sub { position: static; min-width: 0; box-shadow: none; padding: 0 0 4px 20px }
+}

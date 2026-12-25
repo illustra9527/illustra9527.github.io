@@ -1,0 +1,27 @@
+// 圖示：16x16，每個字元是一格像素，顏色見 COLORS，「.」是透明
+export const COLORS: Record<string, string> = {
+  k: '#1b1b1b', w: '#ffffff', g: '#c3c3c3', d: '#7d7d7d', D: '#4a4a4a', y: '#ffd94a', Y: '#fff6c0',
+  r: '#c92a1e', o: '#f28a1c', n: '#0a1a80', b: '#2f6fd0', c: '#9cc8f8', G: '#3f8a2e', L: '#9ccf55',
+  B: '#6b3f22', s: '#b98a5e', p: '#f3a7a0', m: '#e3a02c',
+}
+
+export const ICONS: Record<string, string> = {
+  sketch: '................|.....kkkkkk.....|...kkwwwwggkk...|..kwwwwwwgggdk..|..kwYYwwwggddk..|.kwwYYwwgggdddk.|.kwwwwwwgggdddk.|.kwwwwwggggddDk.|.kwwwwgggggddDk.|.kgwggggggdddDk.|..kggggggdddDk..|..kgggggddddDk..|...kkddddDDkkDDD|.....kkkkkkDDDDD|......DDDDDDDDD.|................',
+  status: '................|gggggggggggggggk|gnnnnnnnnnnnngwk|gkkkkkkkkkkkkkkk|gkLkkkkkkkkkkkkk|gkkLkGGGGGGGkkkk|gkLkkkkkkkkkkkkk|gkkkkkkkkkkkkkkk|gkkkkGGGGkkkkkkk|gkkkkkkkkkkkkkkk|gkkkkyyyyyyyyykk|gkkkkkkkkkkkkkkk|gkkkkkkkkkkkkkkk|gkkkkkkkkkkkkkkk|kkkkkkkkkkkkkkkk|................',
+  card: '................|................|kkkkkkkkkkkkkkkk|krrrrrrrrrrrrrrk|krrrrrrrrrrrrrrk|kDDDDDDDDDDDDDDk|kDDDDDDDDDDDDDDk|krrrrrrrrrrrrrrk|kryyyrrrrrrrrrrk|krymyrrrrrwwrwwk|kryyyrrrrrrrrrrk|krrrrrrrrrrrrrrk|kkkkkkkkkkkkkkkk|................|................|................',
+  fire: '.......r........|.......rr.......|......rrr.......|......rrrr..r...|.....rrorr..rr..|..r..rroorr.rr..|..rr.roooorrrr..|.rrrrrooooorrr..|.rrorooyyooorrr.|.rroooyyyyooorr.|.rrooyyyyyyoorr.|.rrooyyYYyyoorr.|..rrooyYYyoorr..|..rrrooyyoorrr..|....rrrrrrrr....|................',
+  guess: '................|..kkkkkkkkkkkk..|.kyyyyyyyyyyyyk.|.kyyykkkkkkyyyk.|.kyykkyyyykkyyk.|.kyykkyyyykkyyk.|.kyyyyyyyykkyyk.|.kyyyyyykkkyyyk.|.kyyyyykkyyyyyk.|.kyyyyykkyyyyyk.|.kyyyyyyyyyyyyk.|.kyyyyykkyyyyok.|.kyyyyykkyyyook.|.kyyyyyyyyyoook.|..kkkkkkkkkkkk..|................',
+  metal: '................|................|.....kkkkkkkk...|....kwwwwwwgk...|...kwwwwwwwgdk..|...kggggggggdk..|...kggggggggdk..|..kkkkkkkkkkkkk.|.kwwwwgkkwwwwgk.|kwwwwwgdkwwwwwgd|kgggggddkgggggdd|kgggggddkgggggdd|kgggggdkkgggggdk|kkkkkkk.kkkkkkk.|................|................',
+  bento: '................|................|.kkkkkkkkkkkkkk.|krrrrrrrrrrrrrrk|krwwwwwwkooooork|krwwwwwwkoyooork|krwwwkwwkooooork|krwwkkkwkooyoork|krwwwkwwkkkkkkrk|krwwwwwwkLLGLLrk|krwwwwwwkGLLLGrk|krwwwwwwkLLGLLrk|krrrrrrrrrrrrrrk|.kkkkkkkkkkkkkk.|................|................',
+  matcha: '....w....w......|.....w....w.....|....w....w......|................|.kkkkkkkkkkkkkk.|kLLLGGGGGGGGLLLk|kBkkkkkkkkkkkkBk|kBsBBBBBBBBBBBBk|kBsBBBBBBBBBBBBk|.kBsBBBBBBBBBBk.|.kBsBBBBBBBBBBk.|..kBsBBBBBBBBk..|...kkBBBBBBkk...|.....kssssk.....|.....kkkkkk.....|................',
+  notes: '................|..kkkkkkkkkkkk..|.gkbbbbbbbbbbbk.|..kbbbbbbbbbbnk.|.gkbbwwwwwwbbnk.|..kbbwkkkkwbbnk.|.gkbbwwwwwwbbnk.|..kbbwkkkwwbbnk.|.gkbbwwwwwwbbnk.|..kbbbbbbbbbbnk.|.gkbbbbbbbbbbnk.|..kbbbbbbbbbbnk.|.gkbbbbbbbbbbnk.|..knnnnnnnnnnnk.|..kkkkkkkkkkkk..|................',
+  burger: '................|.....kkkkkk.....|...kkmmmmmmkk...|..kmmYmmmmmmmk..|.kmmmmmYmmYmmmk.|.kmmYmmmmmmmmmk.|kkkkkkkkkkkkkkkk|kLLGLLLGLLLGLLLk|krrrrrrrrrrrrrrk|kyyyyyyyyyyyyyyk|kBBByBBBByBBBBBk|kBBBBBBBBBBBBBBk|.kkkkkkkkkkkkkk.|.kmmmmmmmmmmmmk.|..kkkkkkkkkkkk..|................',
+  layers: '................|.......kk.......|.....kkcckk.....|...kkcccccckk...|.kkcccccccccckk.|.kkkccccccccbkk.|.kbbkkcccckkbbk.|.kkkbbkkkkbbkkk.|.kbbkkbbbbkkbbk.|.kkkbbkkkkbbkkk.|.knnkkbbbbkknnk.|...kknnkknnkk...|.....kknnkk.....|.......kk.......|................|................',
+  page: '................|kkkkkkkkkkkkkkkk|knnnnnnnnnnngrgk|kkkkkkkkkkkkkkkk|kwwwwwwwwwwwwwwk|kwccccccccccccwk|kwcccccccyycccwk|kwccGGcccyycccwk|kwGGGGGGcccGGcwk|kwGGGGGGGGGGGGwk|kwwwwwwwwwwwwwwk|kwkkkwkkkkwkkkwk|kwwwwwwwwwwwwwwk|kwkkkwkkwwwkkkwk|kwwwwwwwwwwwwwwk|kkkkkkkkkkkkkkkk',
+  hills: '................|kkkkkkkkkkkkkkkk|kcccccccccccccck|kcccccccccccyyck|kccwwcccccccyyck|kcwwwwccccccccck|kcccccccbbccccck|kccccccbbbbcccck|kcccbbbbbbbccbbk|kccbbbbbbbbbbbbk|kLLLbbbbbbLLLLLk|kLLLLLbbLLLLLLLk|kGGLLLLLLLGGGGGk|kGGGGGLLGGGGGGGk|kGGGGGGGGGGGGGGk|kkkkkkkkkkkkkkkk',
+  shark: '................|.........kk.....|........kdk.....|.......kddk.....|......kdddk.....|.....kddddk.....|....kdddddk.....|...kdddddDk.....|..kddddddDk.....|.kdddddddDDk....|cckkddddddDDkccc|bbcckkkkkkkkcbbb|bbbbccccccccbbbb|bnbbbbbbbbbbbbnb|nnnbbbnnnbbbnnnn|................',
+  frame: '................|kkkkkkkkkkkkkkkk|kmmmmmmmmmmmmmmk|kmkkkkkkkkkkkkmk|kmkccccccccckkmk|kmkcyycccccckkmk|kmkcyyccccccGkmk|kmkccccGccccGkmk|kmkcccGGGccGGkmk|kmkccGGGGGGGGkmk|kmkcGGGGLLGGGkmk|kmkGGGLLLLLGGkmk|kmkkkkkkkkkkkkmk|kmmmmmmmmmmmmmmk|kkkkkkkkkkkkkkkk|................',
+  folder: '................|................|.kkkkkk.........|kyyyyyyk........|kyyyyyyykkkkkkk.|kYYYYYYYYYYYYYYk|kYyyyyyyyyyyyymk|kYyyyyyyyyyyyymk|kYyyyyyyyyyyyymk|kYyyyyyyyyyyyymk|kYyyyyyyyyyyyymk|kYyyyyyyyyyyyymk|kmmmmmmmmmmmmmmk|kkkkkkkkkkkkkkkk|................|................',
+  paint: '............kk..|...........kook.|..........koook.|.........koooyk.|........koooyk..|.......koooyk...|......koooyk....|.....koooyk.....|....kssoyk......|....ksssk.......|...kkssk........|...kkkk.........|...kk...........|rrrrrr..........|..rrrrrrrrr.....|......rrrrrrrr..',
+  cat: '.kk..........kk.|kook........kook|kopok......kopok|koppokkkkkkoppok|koooooosmooooook|koooooossooooook|kokkkkooookkkkok|kkwwwwkookwwwwkk|kkwkkwkookwkkwkk|kkwkkwkwwkwkkwkk|kokkkkwppwkkkkok|koowwwkwwkwwwook|.koowwwkkwwwook.|..kkoowwwwookk..|....kkkkkkkk....|................',
+}
