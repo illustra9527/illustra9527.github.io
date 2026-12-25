@@ -1,5 +1,5 @@
 /* 字型是俐方體 11 號，大小用 12 的倍數或 18 才會清楚 */
-@font-face { font-family: Cubic; src: url(/fonts/cubic.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Cubic; src: url(./fonts/cubic.woff2) format("woff2"); font-display: swap }
 
 :root {
   --face: #c6c6c6; --hi: #fff; --mid: #dfdfdf; --lo: #808080; --ink: #111; --navy: #0a1a80; --bar: 44px;

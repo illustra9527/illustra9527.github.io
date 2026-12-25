@@ -1,5 +1,5 @@
 // 畫山後面的貓：白臉、頭頂兩側虎斑、粉紅鼻子。眼珠和手臂由網頁畫，才能跟著滑鼠
-// 用法：node tools/cat.mjs，會寫出 public/wallpaper/cat.png，每格 52x52，依序是豎耳、豎耳閉眼、飛機耳、飛機耳閉眼、摸頭的手
+// 用法：node tools/cat.mjs，會寫出 app/assets/wallpaper/cat.png，每格 52x52，依序是豎耳、豎耳閉眼、飛機耳、飛機耳閉眼、摸頭的手
 import { writeFileSync } from 'node:fs'
 import { hash, noise, png, rig } from './pixel.mjs'
 
@@ -59,5 +59,5 @@ const C = { k: LINE, s: '#f0b996', h: '#fbd6b8', S: '#cf9270', b: '#2f6fd0', B: 
 sheet.push(['hand', new Array(S * S)])
 HAND.forEach((r, y) => [...r].forEach((v, x) => { if (C[v]) sheet.at(-1)[1][(y + 18) * S + x + 12] = C[v] }))
 
-writeFileSync(new URL('../public/wallpaper/cat.png', import.meta.url), png(S * sheet.length, S, (x, y) => sheet[Math.floor(x / S)][1][y * S + x % S]))
+writeFileSync(new URL('../app/assets/wallpaper/cat.png', import.meta.url), png(S * sheet.length, S, (x, y) => sheet[Math.floor(x / S)][1][y * S + x % S]))
 console.log('貓', sheet.length, '格')

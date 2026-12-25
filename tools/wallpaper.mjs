@@ -4,7 +4,7 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import { B, fbm, hash, noise, pick, png, step } from './pixel.mjs'
 
 const W = 480, H = 270
-const out = new URL('../public/wallpaper/', import.meta.url)
+const out = new URL('../app/assets/wallpaper/', import.meta.url)
 mkdirSync(out, { recursive: true })
 
 // 天空：上面深、靠近地面淺

@@ -8,7 +8,6 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
         { rel: 'canonical', href: 'https://illustra9527.github.io/' },
-        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/cubic.woff2', crossorigin: '' },
       ],
     },
   },

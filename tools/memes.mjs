@@ -1,9 +1,9 @@
 // 畫「新資料夾1」裡的迷因圖。都是自己畫的像素版，沒有用原本的照片
-// 用法：node tools/memes.mjs，會寫出 public/pics/*.png
+// 用法：node tools/memes.mjs，會寫出 app/assets/pics/*.png
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fbm, hash, noise, pick, png, rig } from './pixel.mjs'
 
-const out = new URL('../public/pics/', import.meta.url)
+const out = new URL('../app/assets/pics/', import.meta.url)
 mkdirSync(out, { recursive: true })
 const LINE = '#2b1d16', PINK = ['#d98a84', '#f2aaa2', '#f9c9c2'], TEAR = ['#4f9fd8', '#8fd0f0', '#e6f7ff']
 const WHITE = ['#cfc8c4', '#f3efec', '#ffffff'], GRAY = ['#85828b', '#bdbac2', '#e6e4e9'], TABBY = ['#6d5a48', '#a08a72', '#c9b498'], ORANGE = ['#b8661f', '#e8943c', '#f8b968']

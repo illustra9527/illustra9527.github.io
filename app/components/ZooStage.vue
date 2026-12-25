@@ -1,5 +1,8 @@
 <script setup lang="ts">
 // 桌面最下面的猿山：パンチ和娃娃、其他猴子、餵食時間的飼育員
+import mountainPng from '~/assets/wallpaper/mountain.png'
+import swingPng from '~/assets/wallpaper/swing.png'
+import zooPng from '~/assets/wallpaper/zoo.png'
 import { TALL, createZoo } from '~/composables/useZoo'
 
 const stage = useTemplateRef('stage')
@@ -8,14 +11,14 @@ const spot = useTemplateRef('spot')
 const note = ref(false)
 let stop = () => {}
 
-const load = (name: string) => new Promise<HTMLImageElement>((done) => {
+const load = (src: string) => new Promise<HTMLImageElement>((done) => {
   const i = new Image()
   i.onload = () => done(i)
-  i.src = `/wallpaper/${name}.png`
+  i.src = src
 })
 
 onMounted(async () => {
-  const [zoo, mountain, swing] = await Promise.all([load('zoo'), load('mountain'), load('swing')])
+  const [zoo, mountain, swing] = await Promise.all([load(zooPng), load(mountainPng), load(swingPng)])
   if (!canvas.value) return
   const ctx = canvas.value.getContext('2d')!
   const calm = matchMedia('(prefers-reduced-motion: reduce)')

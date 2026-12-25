@@ -1,6 +1,8 @@
 <script setup lang="ts">
 // 桌布：天空、貓、地面三層。--p 是一格像素在畫面上的大小，永遠是整數
 // 貓的手伸到山前面時畫在最上層，所以貓有前後兩張畫布。畫布蓋住桌布上 (LEFT, TOP) 開始的一塊
+import catPng from '~/assets/wallpaper/cat.png'
+
 const LEFT = 366, TOP = 92, W = 114, H = 92
 const HEAD = [428, 145] as const // 頭的中心
 const RIDGE = 154 // 貓前面那座山的山頂
@@ -15,7 +17,7 @@ let stop = () => {}
 
 onMounted(() => {
   const img = new Image()
-  img.src = '/wallpaper/cat.png'
+  img.src = catPng
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   const [far, near] = [back.value!, front.value!].map(c => c.getContext('2d')!) as [CanvasRenderingContext2D, CanvasRenderingContext2D]
   let mouse: [number, number] | undefined // 滑鼠在桌布上的位置
@@ -103,9 +105,9 @@ const box = { left: `calc(var(--p) * ${LEFT})`, top: `calc(var(--p) * ${TOP})`, 
 <template>
   <div class="wall">
     <div ref="wall" class="wall-in">
-      <img src="/wallpaper/sky.png" alt="" width="480" height="270">
+      <img src="~/assets/wallpaper/sky.png" alt="" width="480" height="270">
       <canvas ref="back" :width="W" :height="H" :style="box" aria-hidden="true" />
-      <img src="/wallpaper/land.png" alt="" width="480" height="270">
+      <img src="~/assets/wallpaper/land.png" alt="" width="480" height="270">
       <canvas ref="front" :width="W" :height="H" :style="box" aria-hidden="true" />
       <button
         ref="cat" class="cat" aria-label="躲在山後面的貓，摸摸牠"

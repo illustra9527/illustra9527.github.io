@@ -8,7 +8,7 @@ const { show } = useWindows()
   <ul class="folder sunken">
     <li v-for="p in PICS" :key="p.id">
       <button class="ico" @click="show('pic:' + p.id)">
-        <img :src="`/pics/${p.id}.png`" alt="" width="128" height="96"><span>{{ p.name }}.png</span>
+        <img :src="p.src" alt="" width="128" height="96"><span>{{ p.name }}.png</span>
       </button>
     </li>
   </ul>

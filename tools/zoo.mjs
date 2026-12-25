@@ -1,9 +1,9 @@
 // 畫猴子、娃娃、飼育員和猿山。參考市川市動植物園的照片，每一格都是程式畫的
-// 用法：node tools/zoo.mjs，會寫出 public/wallpaper/{zoo,mountain}.png 和 app/data/zoo.json
+// 用法：node tools/zoo.mjs，會寫出 app/assets/wallpaper/{zoo,mountain}.png 和 app/data/zoo.json
 import { writeFileSync } from 'node:fs'
 import { K, fbm, hash, noise, pick, png, rig } from './pixel.mjs'
 
-const out = new URL('../public/wallpaper/', import.meta.url)
+const out = new URL('../app/assets/wallpaper/', import.meta.url)
 const S = 44, G = 41 // 一格的大小、腳底的位置
 const DARK = '#17110d'
 

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "nuxt dev",
     "font": "node tools/font.mjs",
-    "generate": "node tools/font.mjs && nuxt generate",
+    "generate": "node tools/check.mjs && node tools/font.mjs && nuxt generate",
     "preview": "npx serve .output/public",
     "postinstall": "nuxt prepare"
   },
