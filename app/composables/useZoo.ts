@@ -4,8 +4,9 @@ import sheet from '~/data/zoo.json'
 export const TALL = 96 // 畫布高度
 const BASE = TALL - 5 // 地面在第幾列
 const LEDGES: [number, number][] = [[-6, 0], [14, 11], [27, 24], [34, 37], [50, 53], [70, 30], [93, 60], [103, 41], [113, 28], [124, 15], [140, 6], [158, 0]] // 岩山上能站的地方，從左到右，頭尾是地面
-const HOLE = { x: 72, y: 45, size: 14, mid: 79 } // 岩山的方洞
+const HOLE = { x: 69, y: 41, w: 21, mid: 80 } // 岩山的方洞
 const FLOOR = 62 // 岩山圖裡地面的位置
+const CHAIN = 26 // 吊著橘球的鐵鍊多長，上面那頭離地 42
 
 // 餵食：每天 11 點和 14 點（UTC+8）
 const TIMES = [11, 14]
@@ -19,7 +20,7 @@ interface Monkey {
   hop?: { x: number, h: number, t: number, len: number }
 }
 interface Npc extends Monkey { fur: 'a' | 'b', pose: string, home: [x: number, ledge: number], face: 1 | -1, spot: number, eating: boolean, beat: number }
-type Act = { to: number, ledge?: number } | { pose: string, s: number } | { doll: 'take' | 'drop' }
+type Act = { to: number, ledge?: number } | { hop: Point } | { pose: string, s: number } | { doll: 'take' | 'drop' | 'sit' } | { branch: 'take' | 'drop' }
 interface Food { kind: number, t: number, from: number, to: number, gone: number }
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
@@ -30,6 +31,8 @@ export function createZoo(ctx: CanvasRenderingContext2D, img: Record<'zoo' | 'mo
   const small = W < 300
   const rock = small ? W - 156 : Math.round(W * .4)
   const swing = small ? undefined : rock - 62
+  const roomy = rock + 200 < W
+  const box = rock + (roomy ? 160 : 52) // 水泥塊
   const ledge = (i: number): Point => [rock + LEDGES[i]![0], LEDGES[i]![1]]
   const last = LEDGES.length - 1
 
@@ -37,6 +40,7 @@ export function createZoo(ctx: CanvasRenderingContext2D, img: Record<'zoo' | 'mo
   function go(a: Monkey, x: number, to = 0) {
     const from: Point = a.hop ? a.path[0]! : [a.x, a.h]
     a.path = a.hop ? [from] : []
+    if (from[1] && !LEDGES.some((_, n) => ledge(n)[0] === from[0] && ledge(n)[1] === from[1])) a.path.push([from[0] + 14, 0]) // 從球上或水泥塊裡跳下來
     let i = from[1] ? LEDGES.findIndex((_, n) => ledge(n)[0] === from[0] && ledge(n)[1] === from[1]) : 0
     if (i > 0 && !to) for (const d = x < from[0] ? -1 : 1; i > 0 && i < last;) a.path.push(ledge(i += d))
     if (to) {
@@ -66,7 +70,7 @@ export function createZoo(ctx: CanvasRenderingContext2D, img: Record<'zoo' | 'mo
   const npcs = ([
     ['a', 'groom', rock - 118, 0, 1], ['b', 'lie', rock - 93, 0, 1], ['b', 'back', rock - 160, 0, 1],
     ['a', 'lie', 0, 5, -1], ['a', 'sit', 0, 9, 1],
-    ['b', 'groom', rock + 222, 0, -1], ['a', 'lie', rock + 197, 0, -1], ['a', 'back', rock + 268, 0, -1], ['b', 'sit', rock + 178, 0, -1],
+    ['b', 'groom', rock + 222, 0, -1], ['a', 'lie', rock + 197, 0, -1], ['a', 'back', rock + 268, 0, -1], ...(small ? [] : [['b', 'sit', 0, 2, -1]]),
     ...(small ? [['b', 'groom', 14, 0, 1], ['a', 'lie', 37, 0, 1]] : []),
   ] as ['a' | 'b', string, number, number, 1 | -1][])
     .map(([fur, pose, x, n, face], i): Npc => {
@@ -106,41 +110,69 @@ export function createZoo(ctx: CanvasRenderingContext2D, img: Record<'zoo' | 'mo
   }
 
   // ---- パンチ和娃娃 ----
-  const punch: Monkey = { x: rock - 24, h: 0, dir: 1, path: [], hop: undefined }
-  const doll = { x: rock - 24, h: 0, held: true }
+  const punch: Monkey = { x: rock - (small ? 24 : 80), h: 0, dir: 1, path: [], hop: undefined }
+  const doll = { x: rock - 24, h: 0, held: true, sit: false }
+  const spots = roomy ? [rock - 4, rock + 126] : [rock + 20, rock + 108] // 樹枝放的兩個空地，每次從一邊搬到另一邊
+  const branch = { x: spots[1]!, held: false }
+  const ball = { a: 0, v: 0 } // 橘球晃的角度和速度
   let mood: 'play' | 'chase' | 'cling' | 'away' = 'play'
-  let acts: Act[] = [{ pose: 'hug', s: 3 }]
+  let acts: Act[] = [{ to: rock + (small ? 30 : -10) }, { pose: 'nap', s: 7 }] // 一打開就是最有名的那一幕：拖著娃娃走，再趴在牠身上睡
   let left = 0 // 目前這個動作還剩幾秒
   let pose = ''
+  let kick = 0 // 剛推完球，手還伸著
   const near = (d: number) => Math.min(W - 16, Math.max(16, punch.x + d))
+  // 像發牌一樣，全部玩過一輪才會重複
+  let deck: (() => Act[])[] = []
+  const plans = (): (() => Act[])[] => [
+    () => [{ to: rand(24, W - 24) }, { pose: 'nap', s: rand(7, 11) }],
+    () => [{ to: rand(24, W - 24) }, { pose: 'hug', s: rand(3, 6) }],
+    () => [{ to: near(rand(-60, 60)) }, { pose: 'roll', s: 2.4 }, { pose: 'hug', s: 3 }],
+    () => [{ to: 0, ledge: any([4, 6]) }, { pose: 'hug', s: rand(3, 6) }, { to: near(40) }],
+    () => [{ to: rock + HOLE.mid }, { pose: 'nook', s: rand(7, 11) }],
+    () => [{ to: box + 16 }, { doll: 'sit' }, { hop: [box, 4] }, { pose: 'box', s: rand(7, 10) }],
+    () => [{ doll: 'drop' }, { to: branch.x }, { branch: 'take' }, { to: spots.find(x => Math.abs(x - branch.x) > 40)! }, { pose: 'show', s: 1.6 }, { branch: 'drop' }], // 撿樹枝，扛著用兩隻腳走
+    ...(swing === undefined ? [] : [
+      () => [{ to: swing - 8 }, { doll: 'sit' }, { to: swing + 8 }, { pose: 'push', s: 7 }, { hop: [swing + 21, 11] }, { pose: 'ride', s: rand(8, 11) }] as Act[],
+    ]),
+  ]
   function plan(): Act[] {
-    if (!doll.held) return [{ to: doll.x }, { doll: 'take' }, { pose: 'hug', s: rand(3, 5) }]
-    const x = rand(20, W - 20)
-    return any<() => Act[]>([
-      () => [{ to: x }, { pose: 'hug', s: rand(3, 7) }],
-      () => [{ to: x }, { to: near(rand(-60, 60)) }, { pose: 'roll', s: 2.4 }, { pose: 'hug', s: 3 }],
-      () => [{ to: 0, ledge: 4 }, { pose: 'hug', s: rand(3, 6) }],
-      () => [{ to: 0, ledge: 6 }, { pose: 'hug', s: rand(3, 6) }, { to: near(40) }],
-      () => [{ doll: 'drop' }, { to: near(34) }, { to: near(-30) }, { to: near(20) }],
-      () => [{ to: rock + HOLE.mid }, { pose: 'peek', s: rand(4, 7) }],
-      ...(swing === undefined ? [] : [() => [{ to: swing - 6 }, { doll: 'drop' as const }, { to: swing + 21 }, { pose: 'hang', s: rand(5, 8) }]]),
-    ])()
+    if (!doll.held) return [{ to: doll.x }, { doll: 'take' }, { pose: 'hug', s: rand(2, 4) }]
+    if (!deck.length) deck = plans().map(p => [Math.random(), p] as const).sort((a, b) => a[0] - b[0]).map(p => p[1])
+    return deck.pop()!()
+  }
+  function letGo(sit = false) {
+    if (doll.held) { doll.held = false; doll.sit = sit; doll.x = sit ? punch.x : punch.x - punch.dir * 8; doll.h = punch.hop ? punch.path[0]![1] : punch.h }
+    if (branch.held) { branch.held = false; branch.x = punch.x }
   }
   function play(dt: number, hold: boolean) {
     if (hold && !punch.hop) return
     const act = acts[0] ??= (acts = plan())[0]!
     if ('doll' in act) {
-      doll.held = act.doll === 'take'
-      if (!doll.held) { doll.x = punch.x - punch.dir * 5; doll.h = punch.h }
+      if (act.doll === 'take') doll.held = true; else letGo(act.doll === 'sit')
+      acts.shift()
+    } else if ('branch' in act) {
+      if (act.branch === 'take') branch.held = true; else letGo()
       acts.shift()
     } else if ('pose' in act) {
-      if (!left) left = act.s
+      if (!left) { left = act.s; if (act.pose === 'ride') ball.v = .55 }
       pose = act.pose
+      punch.dir = pose === 'push' ? 1 : punch.dir
       if ((left -= dt) <= 0) { left = 0; pose = ''; acts.shift() }
     } else {
-      if (!left) { left = 1; go(punch, act.to, act.ledge) }
-      if (move(punch, doll.held ? 34 : 46, dt)) { left = 0; acts.shift() }
+      if (!left) { left = 1; if ('hop' in act) punch.path = [act.hop]; else go(punch, act.to, act.ledge) }
+      if (move(punch, doll.held || branch.held ? 20 : 46, dt)) { left = 0; acts.shift() }
     }
+  }
+  // 橘球：吊在鐵鍊上的鐘擺
+  const ballAt = () => ({ x: swing! + 21 + Math.sin(ball.a) * CHAIN, h: 42 - Math.cos(ball.a) * CHAIN })
+  function swingBall(dt: number) {
+    kick = Math.max(0, kick - dt)
+    if (pose === 'push' && ball.a <= 0 && ball.v <= .02) { ball.v = .72; kick = .3 }
+    if (pose === 'ride' && Math.abs(ball.a) < .2) ball.v += Math.sign(ball.v) * .3 * dt
+    ball.v -= (ball.a * 7 + ball.v * .4) * dt
+    ball.a += ball.v * dt
+    if (Math.abs(ball.a) + Math.abs(ball.v) < .01) ball.a = ball.v = 0
+    if (pose === 'ride') { const b = ballAt(); punch.x = b.x; punch.h = b.h - 5 }
   }
 
   let time = 0
@@ -161,10 +193,11 @@ export function createZoo(ctx: CanvasRenderingContext2D, img: Record<'zoo' | 'mo
     else if (mood === 'away') { mood = 'play'; punch.x = -16; punch.h = 0; punch.dir = 1; punch.path = []; acts = []; left = 0 }
     if (feeding && mood === 'play' && t > 2.5) {
       mood = 'chase'; pose = ''; left = 0; acts = []
-      if (doll.held) { doll.held = false; doll.x = punch.x; doll.h = punch.hop ? punch.path[0]![1] : punch.h }
+      letGo()
     }
+    if (swing !== undefined && !(hold && pose === 'ride')) swingBall(dt)
     if (mood === 'play') play(dt, hold)
-    else if (mood === 'away') { if (doll.held) { doll.held = false; doll.x = rock - 24; doll.h = 0 } }
+    else if (mood === 'away') { if (doll.held) { doll.held = false; doll.x = rock - 24; doll.h = 0; doll.sit = true } }
     else if (feeding) {
       const k = keeper(t), x = k.x - k.dir * 9
       if (mood === 'chase') {
@@ -185,37 +218,46 @@ export function createZoo(ctx: CanvasRenderingContext2D, img: Record<'zoo' | 'mo
     ctx.save()
     ctx.translate(Math.round(x), BASE - Math.round(h))
     ctx.scale(dir, 1)
-    if (turn) { ctx.translate(0, -9); ctx.rotate(turn * Math.PI / 2); ctx.translate(0, 9) }
+    if (turn) { ctx.translate(0, -7); ctx.rotate(turn * Math.PI / 2); ctx.translate(0, 7) }
     ctx.drawImage(img.zoo, f % cols * S, Math.floor(f / cols) * S, S, S, -S / 2, -G, S, S)
     ctx.restore()
   }
   const shade = (x: number, w: number) => { ctx.fillStyle = 'rgb(20 52 10 / .38)'; ctx.fillRect(Math.round(x - w / 2), BASE - 1, w, 2) }
 
   function drawPunch(hold: boolean) {
-    const { x, h, dir, hop, path } = punch, still = hold || !path.length
+    const { x, h, dir, hop, path } = punch, blink = time % 3.4 > 3.2 ? 1 : 0
     if (mood === 'cling') return put('pcling', time * 1.2, x, h, dir)
-    if (pose === 'peek' && !hop) { // 從方洞探出頭
-      ctx.save()
-      ctx.beginPath(); ctx.rect(rock + HOLE.x, BASE - FLOOR + HOLE.y, HOLE.size, HOLE.size); ctx.clip()
-      put('psit', time % 3 > 2.8 ? 1 : 0, rock + HOLE.mid, Math.min(1, left / .4) * 2 - 1)
-      return ctx.restore()
-    }
-    if (pose === 'hang' && !hop) return put('phang', 0, x + Math.round(Math.sin(time * 3) * 2.4), 1, dir)
     if (hop) {
       if (doll.held) put('dolllie', 0, x - dir * 10, h - 2, dir)
       return put('pjump', 0, x, h, dir)
     }
-    if (!h) shade(x, 16)
+    if (pose === 'nook') { // 坐在方洞口，娃娃掛在外面
+      ctx.save()
+      ctx.beginPath(); ctx.rect(rock + HOLE.x, BASE - FLOOR + HOLE.y, HOLE.w, BASE); ctx.clip()
+      put('pnook', blink, rock + HOLE.mid, 0)
+      return ctx.restore()
+    }
+    if (pose === 'box') { // 塞在水泥塊裡
+      put('boxback', 0, box, 0); put('pbox', blink, box, 0)
+      return put('boxfront', 0, box, 0)
+    }
+    if (pose === 'ride') return put('pride', 1 + (Math.abs(ball.v) < .25 ? 0 : Math.sign(ball.v)), Math.round(x), h)
+    if (!h) shade(x, 13)
+    if (pose === 'push') return put('ppush', kick ? 1 : 0, x, 0)
+    if (pose === 'nap') return put('pnap', time * .8, x, h, dir)
     if (pose === 'roll' && !hold) return put('phug', 0, x + Math.sin((2.4 - left) * 2.6) * 14, 0, 1, Math.floor((2.4 - left) * 5) % 4)
-    if (still) return put(doll.held ? 'phug' : 'psit', time % 3.4 > 3.2 ? 1 : 0, x, h)
-    put(doll.held ? 'pdrag' : 'prun', time * 14, x, h, dir)
+    const still = hold || !path.length
+    if (branch.held) return put('pbranch', still ? 0 : time * 8, x, h, dir)
+    if (still) return put(doll.held ? 'phug' : 'psit', blink, x, h)
+    put(doll.held ? 'pdrag' : 'prun', time * (doll.held ? 8 : 14), x, h, dir)
   }
   function draw(t: number | undefined, hold: boolean) {
     ctx.clearRect(0, 0, W, TALL)
     if (swing !== undefined) {
       ctx.drawImage(img.swing, swing, BASE - 48)
-      const sway = pose === 'hang' && mood === 'play' && !punch.path.length ? Math.round(Math.sin(time * 3) * 2.4) : 0
-      for (let i = 0; i < 6; i++) { ctx.fillStyle = i % 2 ? '#4d5057' : '#a9adb5'; ctx.fillRect(swing + 21 + Math.round(sway * i / 5), BASE - 42 + i, 1, 1) }
+      const b = ballAt()
+      for (let i = 0; i < CHAIN - 4; i++) { ctx.fillStyle = i % 3 ? '#a9adb5' : '#4d5057'; ctx.fillRect(Math.round(swing + 21 + (b.x - swing - 21) * i / CHAIN), BASE - 42 + i, 1, 1) }
+      put('ball', 0, b.x, b.h - 5)
     }
     ctx.drawImage(img.mountain, rock, BASE - FLOOR)
     // 山腳的小瀑布和水池
@@ -223,7 +265,6 @@ export function createZoo(ctx: CanvasRenderingContext2D, img: Record<'zoo' | 'mo
     ctx.fillStyle = '#3f86b8'; ctx.fillRect(rock + 112, BASE - 1, 24, 3)
     ctx.fillStyle = '#8fd0f0'; ctx.fillRect(rock + 114 + Math.floor(time * 2) % 3, BASE - 1, 7, 1); ctx.fillRect(rock + 126 - Math.floor(time * 2) % 3, BASE, 6, 1)
 
-    if (!doll.held) put(mood === 'play' ? 'dolllie' : 'dollsit', 0, doll.x, doll.h)
     for (const n of npcs) {
       if (!n.h) shade(n.x, 22)
       const beat = time + n.beat
@@ -231,6 +272,9 @@ export function createZoo(ctx: CanvasRenderingContext2D, img: Record<'zoo' | 'mo
       else if (n.eating) put(n.fur + 'eat', beat * 1.5, n.x, n.h, n.dir)
       else put(n.fur + n.pose, n.pose === 'groom' ? beat * 4 : n.pose === 'sit' ? (beat % 4 > 3.7 ? 1 : 0) : beat * .7, n.x, n.h, n.dir)
     }
+    put('boxback', 0, box, 0)
+    if (!branch.held) put('branch', 0, branch.x, 0)
+    if (!doll.held) put(doll.sit ? 'dollsit' : 'dolllie', 0, doll.x, doll.h)
     if (t !== undefined) {
       for (const f of foods) {
         const k = (t - f.t) / .5

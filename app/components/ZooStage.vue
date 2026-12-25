@@ -65,7 +65,7 @@ onUnmounted(() => stop())
       ref="spot" class="punch" :class="{ on: note }" hidden aria-label="日本猴子パンチ"
       @pointerenter="note = true" @pointerleave="note = false" @focus="note = true" @blur="note = false" @click="note = true"
     >
-      <span v-show="note" class="bubble">僅此紀念日本猴子パンチ　2025.7-2026.12</span>
+      <span v-show="note" class="bubble">僅此紀念世界的小天使 パンチ<br>2025.7-2026.12</span>
     </button>
   </div>
 </template>
@@ -75,9 +75,9 @@ onUnmounted(() => stop())
 .zoo canvas { position: absolute; left: 0; bottom: 0; width: auto; height: 100%; image-rendering: pixelated }
 .punch { position: absolute; left: 0; top: 0; pointer-events: auto }
 .punch.on { z-index: 1 }
-.punch::before { content: ""; position: absolute; left: calc(var(--s) * -13); bottom: 0; width: calc(var(--s) * 26); height: calc(var(--s) * 24) }
+.punch::before { content: ""; position: absolute; left: calc(var(--s) * -12); bottom: 0; width: calc(var(--s) * 24); height: calc(var(--s) * 20) }
 .punch:focus-visible { outline: none }
 .punch:focus-visible::before { outline: 2px dotted #000 }
-.punch .bubble { bottom: calc(var(--s) * 27); width: max-content; max-width: 280px; translate: calc(-50% + var(--shift, 0px)) 0 }
+.punch .bubble { bottom: calc(var(--s) * 24); width: max-content; max-width: none; white-space: nowrap; translate: calc(-50% + var(--shift, 0px)) 0 }
 .punch .bubble::after { left: calc(50% - var(--shift, 0px)) }
 </style>

@@ -58,17 +58,14 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .acts { display: flex; flex-wrap: wrap; gap: 8px }
 
 .about p + p { margin-top: 8px }
-.is-pic .win-body { max-height: 62dvh } /* 長長貓要捲著看 */
-.picture { display: block; width: 100%; padding: 2px }
+.picture { padding: 2px }
 .picture img { display: block; width: 100%; height: auto; image-rendering: pixelated }
-button.picture { touch-action: none; -webkit-touch-callout: none; user-select: none }
-.picture:focus-visible { outline: 2px dotted #000; outline-offset: 2px }
 .note-text { padding: 12px 14px; max-height: 340px; overflow: auto }
 .note-text p + p { margin-top: 8px }
 
 .is-pics .win-body, .is-pic .win-body, .is-txt .win-body { padding: 8px }
 .folder .ico { width: 144px }
-.folder img { width: 128px; height: 96px; object-fit: cover; object-position: top; image-rendering: pixelated }
+.folder img { width: 128px; height: 96px; image-rendering: pixelated }
 ul.folder { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 8px; min-height: 170px; padding: 12px; align-content: start; justify-items: center }
 .status-line { padding: 6px 4px 0 }
 
