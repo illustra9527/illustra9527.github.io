@@ -21,8 +21,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 .desk { position: fixed; inset: 0; height: 100dvh; overflow: hidden }
 /* 桌面上的白字：一圈深色外框加右下陰影，壓在雲上也看得清楚 */
-.desk h1, .icons .ico { --t: 1px; --shade: #0b1f45; color: #fff; text-shadow: var(--t) 0 var(--shade), calc(var(--t) * -1) 0 var(--shade), 0 var(--t) var(--shade), 0 calc(var(--t) * -1) var(--shade), var(--t) var(--t) var(--shade), calc(var(--t) * 2) calc(var(--t) * 2) var(--shade), calc(var(--t) * 2) calc(var(--t) * 3) rgb(0 0 0 / .45) }
-.desk h1 { --t: 2px; --shade: #12330b; position: absolute; right: 24px; bottom: calc(var(--bar) + 104px); font-size: 36px; line-height: 1 }
+.icons .ico { --t: 1px; --shade: #0b1f45; color: #fff; text-shadow: var(--t) 0 var(--shade), calc(var(--t) * -1) 0 var(--shade), 0 var(--t) var(--shade), 0 calc(var(--t) * -1) var(--shade), var(--t) var(--t) var(--shade), calc(var(--t) * 2) calc(var(--t) * 2) var(--shade), calc(var(--t) * 2) calc(var(--t) * 3) rgb(0 0 0 / .45) }
+/* 標題畫面上不顯示，留給搜尋引擎和螢幕閱讀器 */
+.desk h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 
 /* 桌面圖示 */
 .icons { position: absolute; inset: 14px auto calc(var(--bar) + 8px) 12px; display: grid; grid-template-rows: repeat(auto-fill, 104px); grid-auto-flow: column; gap: 6px }
@@ -109,13 +110,8 @@ ul.folder { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px
 .sub { position: absolute; left: calc(100% - 2px); top: -3px; padding: 3px; min-width: 260px }
 .menu > ul > .group:nth-child(n + 4) > .sub { top: auto; bottom: -3px }
 
-/* 窄一點時，讓開岩山上的猴子 */
-@media (max-width: 1400px) {
-  .desk h1 { bottom: calc(var(--bar) + 150px) }
-}
 @media (max-width: 760px) {
   body { font-size: 16px }
-  .desk h1 { --t: 1px; right: 14px; bottom: calc(var(--bar) + 160px); font-size: 24px }
   .icons { inset: 10px 4px auto; grid: auto / repeat(4, 1fr); gap: 4px 0 }
   .ico { width: 100% }
   .icons li { min-width: 0 }

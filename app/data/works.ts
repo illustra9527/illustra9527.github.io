@@ -72,7 +72,7 @@ export const WORKS: Work[] = [
     url: page + 'portfolio2021/#/tdee', code: repo + 'portfolio2021',
   },
   {
-    id: 'guess', name: '猜數字', year: '2021', group: 'game', icon: 'guess',
+    id: 'guess', name: '猜數字（2021）', year: '2021', group: 'game', icon: 'guess',
     text: '從 0 到 100 猜一個數。簡單模式不限次數，困難模式只能猜五次。',
     tech: ['Vue 2', 'Element UI'],
     url: page + 'portfolio2021/#/game', code: repo + 'portfolio2021',
@@ -110,6 +110,13 @@ export const WORKS: Work[] = [
     url: page + 'notes_book/', code: repo + 'notes_book',
   },
   {
+    id: 'todo', name: 'TodoList（2021）', year: '2021', group: 'practice', icon: 'todo',
+    text: '待辦清單，可以新增、編輯、打勾和刪除，也能只看做完或沒做完的。資料用 Vuex 管理。',
+    note: '沒有存檔，重新整理就會回到一開始的樣子。',
+    tech: ['Vue 2', 'Vuex', 'Element UI'],
+    url: page + 'portfolio2021/#/todo', code: repo + 'portfolio2021',
+  },
+  {
     id: 'burger', name: '丹丹漢堡購物網站', year: '2020', group: 'practice', icon: 'burger',
     text: '太喜歡丹丹漢堡，專題就做了它的購物網站。會員、購物車、綠界結帳到後台訂單管理都有。',
     note: '個人練習，和丹丹漢堡沒有關係。原本要有伺服器才能跑，現在放的是看得到、點得動的展示版，不會真的下單。',
@@ -129,12 +136,6 @@ export const WORKS: Work[] = [
     note: '仿刻練習，和微軟沒有關係。',
     tech: ['Bootstrap 4', 'SCSS', 'Swiper'],
     url: page + 'Microsoft-official-website/', code: repo + 'Microsoft-official-website',
-  },
-  {
-    id: 'parallax', name: '視差捲動', year: '2019', group: 'practice', icon: 'hills',
-    text: '捲動時背景和前景速度不一樣，只用 SCSS 做，沒有寫 JavaScript。',
-    tech: ['HTML', 'SCSS'],
-    url: page + 'exercise/Scss_Prallax/Prallax.html', code: repo + 'illustra9527.github.io',
   },
   {
     id: 'shark', name: '鯊魚介紹頁', year: '2019', group: 'practice', icon: 'shark',
