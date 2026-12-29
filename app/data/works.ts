@@ -68,13 +68,13 @@ export const WORKS: Work[] = [
     id: 'tdee', name: 'TDEE 計算', year: '2021', group: 'tool', icon: 'fire',
     text: '填身高體重，算一天大概要吃多少熱量。那時候網路上的計算機都不太方便，所以自己寫了一個。',
     tech: ['Vue 2', 'Element UI'],
-    url: page + 'portfolio2021/#/tdee', code: repo + 'portfolio2021',
+    url: page + 'mini-tools/tdee/', code: repo + 'mini-tools',
   },
   {
     id: 'guess', name: '猜數字（2021）', year: '2021', group: 'game', icon: 'guess',
     text: '從 0 到 100 猜一個數。簡單模式不限次數，困難模式只能猜五次。',
     tech: ['Vue 2', 'Element UI'],
-    url: page + 'portfolio2021/#/game', code: repo + 'portfolio2021',
+    url: page + 'mini-tools/guess/', code: repo + 'mini-tools',
   },
   {
     id: 'guess2019', name: '猜數字（2019）', year: '2019', group: 'game', icon: 'guess',
@@ -113,7 +113,7 @@ export const WORKS: Work[] = [
     text: '待辦清單，可以新增、編輯、打勾和刪除，也能只看做完或沒做完的。資料用 Vuex 管理。',
     note: '沒有存檔，重新整理就會回到一開始的樣子。',
     tech: ['Vue 2', 'Vuex', 'Element UI'],
-    url: page + 'portfolio2021/#/todo', code: repo + 'portfolio2021',
+    url: page + 'mini-tools/todo/', code: repo + 'mini-tools',
   },
   {
     id: 'burger', name: '丹丹漢堡購物網站', year: '2020', group: 'practice', icon: 'burger',
