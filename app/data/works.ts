@@ -21,7 +21,6 @@ export interface Group { id: string, name: string, /** 放在哪個分類底下 
 export const GROUPS: Group[] = [
   { id: 'me', name: '關於我' },
   { id: 'now', name: '現在的我', parent: 'me' },
-  { id: 'past', name: '歷年的我', parent: 'me' },
   { id: 'tool', name: '工具' },
   { id: 'game', name: '遊戲' },
   { id: 'site', name: '幫人做的網站' },
@@ -147,18 +146,6 @@ export const WORKS: Work[] = [
     id: 'portfolio2026', name: '作品集 2026', year: '2026', group: 'now', icon: 'frame',
     text: '新版還在做，做好會放在這裡。',
     tech: [],
-  },
-  {
-    id: 'portfolio2021', name: '作品集 2021', year: '2021', group: 'past', icon: 'frame',
-    text: '第二版作品集。TDEE 計算、猜數字和待辦清單都在裡面。',
-    tech: ['Vue 2', 'Vuex', 'Vue Router', 'Element UI'],
-    url: page + 'portfolio2021/', code: repo + 'portfolio2021',
-  },
-  {
-    id: 'portfolio2020', name: '作品集 2020', year: '2020', group: 'past', icon: 'frame',
-    text: '第一版作品集，除了網頁也放了平面設計和海報。',
-    tech: ['Bootstrap 4', 'SCSS', 'jQuery', 'Swiper'],
-    url: page + 'portfolio/', code: repo + 'portfolio',
   },
 ]
 
