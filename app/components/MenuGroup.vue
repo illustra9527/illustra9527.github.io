@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { GROUPS, WORKS } from '~/data/works'
 
-// 一層選單：先列子分類，再列作品。不給 group 就是最外層
+// 一層選單：不給 group 就列出所有分類，給了就列那個分類的作品
 const props = defineProps<{ group?: string }>()
 const emit = defineEmits<{ go: [id: string] }>()
-const groups = GROUPS.filter(g => g.parent === props.group)
+const groups = props.group ? [] : GROUPS
 const works = WORKS.filter(w => w.group === props.group)
 const open = ref('')
 let byMouse = false

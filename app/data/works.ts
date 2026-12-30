@@ -16,11 +16,9 @@ export interface Work {
   icon: string
 }
 
-export interface Group { id: string, name: string, /** 放在哪個分類底下 */ parent?: string }
+export interface Group { id: string, name: string }
 
 export const GROUPS: Group[] = [
-  { id: 'me', name: '關於我' },
-  { id: 'now', name: '現在的我', parent: 'me' },
   { id: 'tool', name: '工具' },
   { id: 'game', name: '遊戲' },
   { id: 'site', name: '幫人做的網站' },
@@ -141,11 +139,6 @@ export const WORKS: Work[] = [
     text: '介紹鯊魚和牠們的處境，希望大家一起保護快要消失的動物。用排版工具 Mobirise 做的。',
     tech: ['Mobirise', 'Bootstrap 4'],
     url: page + 'Shark/', code: repo + 'Shark',
-  },
-  {
-    id: 'portfolio2026', name: '作品集 2026', year: '2026', group: 'now', icon: 'frame',
-    text: '新版還在做，做好會放在這裡。',
-    tech: [],
   },
 ]
 
