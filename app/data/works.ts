@@ -69,6 +69,13 @@ export const WORKS: Work[] = [
     url: page + 'mini-tools/tdee/', code: repo + 'mini-tools',
   },
   {
+    id: 'chess', name: '石魂棋', year: '2026', group: 'game', icon: 'chess',
+    text: '3D 西洋棋。棋子是中世紀戰士，吃子時會演出攻擊。可以和電腦下、兩個人用同一台下，或把連結傳給朋友連線下，不會下也有教學。',
+    note: '原始碼暫時沒有公開。',
+    tech: ['TypeScript', 'Three.js', 'Blender', 'Stockfish', 'Cloudflare Workers', 'Vite'],
+    url: 'https://stone-chess.pages.dev/',
+  },
+  {
     id: 'guess', name: '猜數字（2021）', year: '2021', group: 'game', icon: 'guess',
     text: '從 0 到 100 猜一個數。簡單模式不限次數，困難模式只能猜五次。',
     tech: ['Vue 2', 'Element UI'],

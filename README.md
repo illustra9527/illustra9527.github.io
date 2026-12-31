@@ -21,7 +21,7 @@
 | 分類 | 作品 |
 |---|---|
 | 工具 | [素描光影觀察台](https://illustra9527.github.io/sketch-light/)、[人體構造觀察台](https://illustra9527.github.io/figure-light/)、[Claude 用量狀態列](https://github.com/illustra9527/claude-usage-statusline)、[パンチ的猿山](https://illustra9527.github.io/punch-monkey/)、[點點卡回饋試算](https://illustra9527.github.io/skbank-ou-offer/)、[TDEE 計算](https://illustra9527.github.io/mini-tools/tdee/) |
-| 遊戲 | [猜數字（2021）](https://illustra9527.github.io/mini-tools/guess/)、[猜數字（2019）](https://illustra9527.github.io/exercise/20191102_GuessNumberGame.html) |
+| 遊戲 | [石魂棋](https://stone-chess.pages.dev/)、[猜數字（2021）](https://illustra9527.github.io/mini-tools/guess/)、[猜數字（2019）](https://illustra9527.github.io/exercise/20191102_GuessNumberGame.html) |
 | 幫人做的網站 | [清新金屬](https://cingsin-metals.com/)、[嘉惠美食](https://illustra9527.github.io/food-page/) |
 | 指南與筆記 | [抹茶保存指南](https://illustra9527.github.io/matcha-guide/)、[前端筆記](https://illustra9527.github.io/notes_book/) |
 | 練習與仿刻 | [TodoList（2021）](https://illustra9527.github.io/mini-tools/todo/)、[丹丹漢堡購物網站](https://illustra9527.github.io/ddBuger/)、[Fluent Design](https://illustra9527.github.io/FluentDesign/)、[微軟官網](https://illustra9527.github.io/Microsoft-official-website/)、[鯊魚介紹頁](https://illustra9527.github.io/Shark/) |
